@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        .content-container {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px auto;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #343a40;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #495057;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        
+       
+        .ha-my-gallery {
+            margin: 50px 0;
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .ha-my-gallery::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(145deg, rgba(255,215,0,0.1) 0%, rgba(255,140,0,0.05) 100%);
+            z-index: -1;
+            border-radius: 15px;
+        }
+        
+        .ha-my-gallery h2 {
+            margin-bottom: 35px;
+            color: #e65c00;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            padding-bottom: 15px;
+        }
+        
+        .ha-my-gallery h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #e65c00, transparent);
+        }
+        
+        .gallery-row {
+            margin-bottom: 30px;
+        }
+        
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            height: 100%;
+            transition: all 0.4s ease-in-out;
+            position: relative;
+            background-color: #fff;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(230, 92, 0, 0.2);
+        }
+        
+        .gallery-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.08);
+        }
+        
+        .gallery-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 50%);
+            opacity: 0.7;
+            transition: opacity 0.4s;
+        }
+        
+        .gallery-item:hover .gallery-image-overlay {
+            opacity: 0.5;
+        }
+        
+        .gallery-content {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .gallery-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #e65c00;
+            transition: color 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-title {
+            color: #ff8c00;
+        }
+        
+        .gallery-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #ff8c00;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(255, 140, 0, 0.3);
+        }
+        
+        .gallery-desc {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .gallery-details {
+            background-color: rgba(255, 245, 235, 0.7);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #e65c00;
+            margin-top: 10px;
+        }
+        
+        .gallery-details p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .gallery-details strong {
+            color: #e65c00;
+            font-weight: 600;
+        }
+        
+    
+        .gallery-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .feature-icon {
+            width: 28px;
+            height: 28px;
+            background-color: rgba(230, 92, 0, 0.1);
+            color: #e65c00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-row > div {
+                margin-bottom: 30px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="../home/index.html">Trang Chủ</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/about.html">Giới Thiệu</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/destinations.html">Điểm Đến</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/festivals.html">Lễ Hội & Sự Kiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/food.html">Ẩm Thực</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/news.html">Tin Tức</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/weather.html">Thời Tiết</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/transport.html">Phương Tiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/contact.html">Liên Hệ</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content-container">
+            <h2 id="about">Giới Thiệu</h2>
+            <p> Cũng như cái tên mỹ miều mà người ta đặt cho nó, bãi biển Hà My như một cô gái đẹp bước ra từ truyện cổ tích, như một đóa hoa dại với vẻ đẹp trong trẻo nguyên sơ khiến người ta suy tư say đắm. Bờ cát mịn trắng phau trải dài tít tắp, dòng nước trong xanh đến tận chân trời, sóng vỗ êm êm dịu dàng hòa cùng mây trời núi non hùng vĩ.  </p>
+        </div>
+    
+        <div class=" cua-dai-gallery">
+            <h2> Bãi Biển Hà My – “Nàng Thơ” Mới Của Xứ Quảng </h2>
+            <div class="row gallery-row">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/bienhamy1.jpg" alt=" Biển Hà My " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Biển Cửa Đại </span>
+                            <h3 class="gallery-title"> Đôi Nét Về Biển Hà MyMy </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                 
+                                </div>
+                                <span> Nổi Tiếng  </span>
+                            </div>
+                            <p class="gallery-desc">Khi đi du lịch Hội An, ngoài biển An Bàng, du khách thích vui đùa với sóng nước còn có một lựa chọn tuyệt vời khác là bãi biển Hà My. Nơi đây hội tụ đầy đủ những vẻ đẹp của một bãi biển miền Trung “tiêu chuẩn” với bờ cát trắng trải dài hút mắt, làn nước xanh trong quyến rũ,... </p>
+                            <p><strong> Vị Trí :</strong> Bãi biển Hà My có vị trí địa lý đẹp, thuận tiện cho việc di chuyển. Cụ thể, Hà My nằm ngay tuyến đường ven biển nối thành phố Đà Nẵng với phố cổ Hội An. Bãi biển thuộc khu vực phường Điện Dương, thị xã Điện Bàn, tỉnh Quảng Nam.</p>
+                            <p><strong> Đặc Điểm :</strong> Hà My nổi bật với những cơn sóng nhẹ nhàng , làn nước trong xanh , bãi cát trắng mịn , hàng dừa thắng tắp đung đưa</p>
+                            <p><strong> Đường Đến Bãi Biển Hà My : </strong> <li>Nếu xuất phát từ trung tâm phố cổ Hội An: Du khách đi theo hướng Tây, lên Phan Chu Trinh thì đi về hướng đường Hai Bà Trưng. Sau đó, bạn cứ đi tiếp rồi rẽ trái vào Lạc Long Quân, chạy theo cung đường biển là tới nơi.</li></p>
+                            <li>Nếu xuất phát từ trung tâm thành phố Đà Nẵng: Du khách từ cầu Rồng chạy thẳng đường Võ Văn Kiệt rồi rẽ phải đi vào đường Võ Nguyên Giáp. Tiếp theo, bạn đi thẳng để vào đường Trường Sa nối dài đường Lạc Long Quân. Từ đây, bạn men theo con đường ven biển này đi tới địa phận Điện Dương, Điện Bàn, Quảng Nam là đến đất bãi biển Hà My.</li>
+                            <p><strong> Thời Điểm Thích Hợp :</strong> <li>Thời điểm đẹp trong năm để du lịch biển Hà My: Tháng 3 - tháng 9 dương lịch hằng năm. Đây là thời điểm khí trời miền Trung khá dễ chịu, không lo mưa bão hoặc biển động, sóng lớn;</li></p>
+                            <li>Thời điểm đẹp trong ngày ở biển Hà My: Khoảng 4 - 7h sáng (ngắm bình minh trên biển và cảnh thuyền chài cập bến) và 16 - 20h (ngắm hoàng hôn trên biển và dạo mát bên bờ biển).</li>
+                            <div class="gallery-details">
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/bienhamy2.jpg" alt=" Biển Hà My " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Trải Nghiệm  </span>
+                            <h3 class="gallery-title">  Top Trải Nghiệm VUI CHƠI Quên Lối Ở Bãi Biển Hà My Hội An  </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                 
+                                </div>
+                                <span> Hoạt Động</span>
+                            </div>
+                            <p class="gallery-desc">Nếu có ý tưởng tận hưởng kỳ nghỉ tuyệt vời tại biển, phần lớn du khách thường thắc mắc “đi biển nào rẻ và đẹp?”. Vậy thì bãi biển Hà My chính là một sự lựa chọn hấp dẫn không thể chối từ. Cùng khám phá những trải nghiệm vui chơi quên lối ở bãi biển Hà My Hội An ngay thôi!</p>
+                            <div class="gallery-details">
+                               <p><strong> Các Trải Nghiệm Hấp Dẫn :</strong>
+                            <li> Check-in “cháy máy” với khung cảnh tuyệt đẹp của biển Hà My </li>
+                            <li> Tắm biển – Trải nghiệm số 1 ở bãi biển Hà My Hội An   </li>
+                            <li> Dựng lều cắm trại qua đêm trên biển Hà My</li>
+                            <li> Chèo SUP bãi biển Hà My</li>
+                            <li>Thưởng thức đặc sản biển hấp dẫn</li>                
+                            <li>Tham gia các hoạt động thể thao trên biển như điều khiển thuyền buồm, chèo thuyền kayak, chơi bóng chuyền, đá bóng trên cát và hoạt động teambuilding</li>   </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/bienhamy3.jpg" alt=" Ẩm Thực Hà My  " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Ẩm Thực </span>
+                            <h3 class="gallery-title">   Du Lịch Bãi Biển Hà My Ăn Gì? </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                  
+                                </div>
+                                <span> Ẩm Thực </span>
+                            </div>
+                            <p class="gallery-desc"> Đến với biển Hà My không chỉ là một trải nghiệm tuyệt vời, mà còn là cơ hội để thưởng thức hải sản tươi ngon lẫn đặc sản xứ Quảng. Để tìm kiếm những món ăn hấp dẫn, bạn có thể ghé qua các quầy dọc bãi biển hoặc trải nghiệm ẩm thực tại những nhà hàng sang trọng , giá cả phải chăng .</p>
+                            <div class="gallery-details">
+                              <p>Đã đi biển thì nhất định không thể bỏ qua các món hải sản. Và hải sản ở biển Hà My thì ngon - bổ - rẻ miễn chê. Ngư dân địa phương vẫn ngày ngày giăng buồm ra khơi đánh cá nên các loại tôm, hàu, mực, chíp chíp, ghẹ, ngao,... ở đây luôn tươi rói, cực ngon mà giá cả lại hợp lý. Những món được đánh giá cao nhất là ghẹ rang me, cháo nghêu, chíp chíp hấp sả, mực trứng hấp,...</p>
+                              <p></p>Ngoài hải sản, du khách đến Hà My còn có cơ hội nếm thử các món đặc sản Hội An khác như cơm gà, cao lầu, bánh mì Hội An,... 
+                            
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: info@goquangnam.vn</p>
+                    <p>Điện thoại: 0123 456 789</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

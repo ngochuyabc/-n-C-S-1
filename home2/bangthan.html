@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        .content-container {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px auto;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #343a40;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #495057;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        
+
+       
+        .bang-than-gallery {
+            margin: 50px 0;
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .bang-than-gallery::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(145deg, rgba(255,215,0,0.1) 0%, rgba(255,140,0,0.05) 100%);
+            z-index: -1;
+            border-radius: 15px;
+        }
+        
+        .bang-than-gallery h2 {
+            margin-bottom: 35px;
+            color: #e65c00;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            padding-bottom: 15px;
+        }
+        
+        .bang-than-gallery h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #e65c00, transparent);
+        }
+        
+        .gallery-row {
+            margin-bottom: 30px;
+        }
+        
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            height: 100%;
+            transition: all 0.4s ease-in-out;
+            position: relative;
+            background-color: #fff;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(230, 92, 0, 0.2);
+        }
+        
+        .gallery-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.08);
+        }
+        
+        .gallery-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 50%);
+            opacity: 0.7;
+            transition: opacity 0.4s;
+        }
+        
+        .gallery-item:hover .gallery-image-overlay {
+            opacity: 0.5;
+        }
+        
+        .gallery-content {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .gallery-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #e65c00;
+            transition: color 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-title {
+            color: #ff8c00;
+        }
+        
+        .gallery-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #ff8c00;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(255, 140, 0, 0.3);
+        }
+        
+        .gallery-desc {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .gallery-details {
+            background-color: rgba(255, 245, 235, 0.7);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #e65c00;
+            margin-top: 10px;
+        }
+        
+        .gallery-details p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .gallery-details strong {
+            color: #e65c00;
+            font-weight: 600;
+        }
+        
+    
+        .gallery-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .feature-icon {
+            width: 28px;
+            height: 28px;
+            background-color: rgba(230, 92, 0, 0.1);
+            color: #e65c00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-row > div {
+                margin-bottom: 30px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="../home/index.html">Trang Chủ</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/about.html">Giới Thiệu</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/destinations.html">Điểm Đến</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/festivals.html">Lễ Hội & Sự Kiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/food.html">Ẩm Thực</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/news.html">Tin Tức</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/weather.html">Thời Tiết</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/transport.html">Phương Tiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/contact.html">Liên Hệ</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content-container">
+            <h2 id="about">Giới Thiệu</h2>
+            <p>  Biển An Bàng là bãi biển nằm bên lòng Hội An , là bãi biển nằm trong Top 50 Bãi Biển hoang sơ đẹp nhất thế giới . Không chỉ với dòng nước biển xanh , bãi cát trắng mịn  mà còn thơ mộng trữ tình xoa dịu lòng người .</p>
+        </div>
+    
+        <div class=" an-bang-gallery">
+            <h2> Biển An Bàng - Thiên đường biển xanh  </h2>
+            <div class="row gallery-row">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/bienanbang1.jpg" alt=" Biển An Bàng  " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Biển An Bàng  </span>
+                            <h3 class="gallery-title"> Đôi Nét Về Biển An Bàng </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                 
+                                </div>
+                                <span> Nổi Tiếng  </span>
+                            </div>
+                            <p class="gallery-desc"> Với những tín đồ xê dịch sẽ  thật thiếu sót nếu bỏ qua bãi biển An Bàng. Khác với sự sôi động, náo nhiệt thường thấy ở các khu du lịch biển, biển An Bàng lại mang một vẻ đẹp rất riêng, vẻ đẹp của sự trầm lắng, yên bình.
+
+                          </p>
+                            <div class="gallery-details">
+                                <p><strong> Vị Trí : </strong> Tọa lạc tại xã Cẩm An, huyện Hội An, cách trung tâm thành phố Hội An khoảng 5km về phía Đông Nam</p>
+                                <p><strong> Ấn Tượng :</strong> Được xếp hạng trong top 10 thiên đường biển xanh thế giới, biển An Bàng cuốn hút với vẻ đẹp hoang sơ, làn nước trong xanh, và nhiều trải nghiệm thú vị. </p>
+                                <li> Với bờ cát trắng dài hơn 4km cùng với làn nước biển trong xanh, biển An Bàng đã trở thành một trong những địa điểm vui chơi rất được du khách và người dân địa phương ưa chuộng và thường xuyên ghé thăm. Theo thời gian, các nhà hàng, quán ăn và khách sạn quanh đây cũng xuất hiện nhiều hơn và tất cả đã đem lại sự đông vui, tấp nập mỗi khi mùa hè đến.</li>
+                                <p><strong> Hướng Dẫn Đường Đi Đến Biển An Bàng : </strong> Từ thành phố Đà Nẵng, du khách có thể di chuyển đến Hội An bằng xe hơi hoặc taxi trong khoảng thời gian 30 phút - 1 giờ tùy thuộc vào tình trạng giao thông.
+
+Để di chuyển từ trung tâm Hội An đến bãi biển An Bàng, du khách có thể đi bằng xe đạp, xe máy hoặc xe ô tô. Đường đi tuy đôi chút xa nhưng rất dễ đi và không quá khó khăn. Nếu du khách muốn thuê xe máy để đi đến bãi biển An Bàng, thì có thể tìm thấy nhiều cửa hàng cho thuê xe ở khu vực trung tâm Hội An. Giá thuê xe máy dao động từ 100.000 - 150.000 đồng/ngày. Tuy nhiên, việc điều khiển xe máy đến bãi biển có thể khá nguy hiểm nếu bạn không quen với địa hình và giao thông ở địa phương này. </p>
+<p><strong> Thời Điểm Thích Hợp : </strong> thời gian từ tháng 3 đến tháng 8 được xem là thời điểm tốt nhất để tham quan Biển An Bàng, bởi vì thời tiết ở đây khá tuyệt vời với nhiệt độ trung bình từ 25 - 30 độ C, nắng ấm, gió mát. Đặc biệt, vào mùa hè, biển rất êm đềm, trong xanh, thích hợp để tắm biển và tham gia các hoạt động thể thao trên biển.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/bienanbang2.jpg" alt=" Biển An Bàng " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Trải Nghiệm  </span>
+                            <h3 class="gallery-title">  Các Hoạt Động Không Thể Bỏ Lỡ  </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                 
+                                </div>
+                                <span> Hoạt Động</span>
+                            </div>
+                            <p class="gallery-desc"> Biển An Bàng không chỉ là bãi biển nổi tiếng với vẻ đẹp tự nhiên mà còn là nơi lý tưởng để du khách trải nghiệm và tham gia các hoạt động thú vị. </p>
+                            <div class="gallery-details">
+                               <p><strong> Các Trải Nghiệm Hấp Dẫn :</strong>
+                            <li> Tắm biển và dạo chơi trên bãi cát </li>
+                            <li> Thả mình vào dòng nước biển xanh mát</li>
+                            <li> Đi dạo, ngắm cảnh và check-in khung cảnh thơ mộng, lãng mạn</li>                
+                            <li>Tham gia các hoạt động thể thao trên biển </li>  
+                        <li>Ngắm bình minh và hoàng hôn</li>
+                    <li>Thưởng thức đặc sản </li> </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/bienanbang3.jpg" alt=" Ẩm Thực  " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Ẩm Thức </span>
+                            <h3 class="gallery-title">  Thưởng Thức Đặc Sản Nổi Tiếng Vùng Biển An Bàng </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                  
+                                </div>
+                                <span> Ẩm Thực </span>
+                            </div>
+                            <p class="gallery-desc">Khi đặt chân đến biển An Bàng, ngoài việc hòa mình vào làn nước trong xanh và trải nghiệm cảm giác mềm mại của cát trắng mịn, bạn còn có cơ hội khám phá những hương vị độc đáo của địa phương tại các nhà hàng nổi tiếng. Những điểm đến này không chỉ phục vụ các món ăn ngon miệng mà còn mang đến một không gian thư thái, đậm chất địa phương. Đừng quên check in Hội An tại những địa chỉ này để ghi lại những khoảnh khắc tuyệt vời và thưởng thức ẩm thực phong phú của vùng biển quyến rũ này.</p>
+                            <div class="gallery-details">
+                               <p><strong> Các Nhà Hàng , Quán Ăn Nổi Tiếng : </strong>  
+                            <li>Nhà hàng The Deckhouse :Giờ mở cửa: 7:00 - 22:00 , Địa chỉ: Biển An Bàng</li>
+                        <li>Nhà hàng Tuyết : Giờ mở cửa: 10:00 - 22:00 ,Địa chỉ: Lô 17, Biển An Bàng</li>
+                        <li>Nhà hàng The Hmong Sisters : Giờ mở cửa: 9:00 - 23:00,Địa chỉ: 36 Lạc Long Quân, Biển An Bàng </li>
+                        <li>Nhà hàng Biển An Bàng Hùng Restaurant : Giờ mở cửa: 8:00 - 22:00 ,Địa chỉ: Bãi Biển An Bàng</li>
+                   <p><strong>Check In 4 Góc Cafe Cực Hot Tại Biển An Bàng : </strong> 
+                <li>Cộng Cà Phê : Giờ mở cửa ,  7:00 - 22:00 ,Địa chỉ: Biển An Bàng</LI></p>
+                    <li>Coco Beach Club :Giờ mở cửa: 9:00 - 23:00 ,Địa chỉ: 141 Nguyễn Phan Vinh, Biển An Bàng</li>
+                    <li>The Beach House An Bang : Giờ mở cửa: 8:00 - 22:00 , Địa chỉ: Biển An Bàng</li>
+                    <li> The Workshop : Giờ mở cửa: 9:00 - 21:00 ,Địa chỉ: 38 Lạc Long Quân, Biển An Bàng</li>
+
+                </p>
+                       
+                       </p>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: info@goquangnam.vn</p>
+                    <p>Điện thoại: 0123 456 789</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

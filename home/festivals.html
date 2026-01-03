@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lễ Hội & Sự Kiện - Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: url('/images/nen3.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+        
+        .hero-section {
+            background: url('/images/nen3.jpg') no-repeat center center;
+            background-size: cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .content-container {
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/api/placeholder/1600/600') no-repeat center center;
+            background-size: cover;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        /* Festival cards */
+        .festival-card {
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 1px solid #8B4513;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+        
+        .festival-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .festival-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .festival-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .festival-card:hover .festival-image img {
+            transform: scale(1.05);
+        }
+        
+        .festival-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .festival-date {
+            color: #FF6347;
+        }
+        
+        .festival-location {
+            color: #1E90FF;
+        }
+        
+        /* Calendar section */
+        .calendar-section {
+            margin-top: 50px;
+        }
+        
+        .month-tabs {
+            display: flex;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            padding-bottom: 5px;
+        }
+        
+        .month-tab {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border: 1px solid #8B4513;
+            padding: 10px 20px;
+            margin-right: 10px;
+            border-radius: 5px 5px 0 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            white-space: nowrap;
+        }
+        
+        .month-tab.active {
+            background-color: rgba(139, 69, 19, 0.7);
+            border-bottom: none;
+            color: #FFD700;
+            font-weight: bold;
+        }
+        
+        .calendar-container {
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid #8B4513;
+            border-radius: 0 5px 5px 5px;
+            padding: 20px;
+        }
+        
+        .calendar-event {
+            display: flex;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .calendar-event:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .event-date {
+            background-color: #8B4513;
+            color: #FFD700;
+            min-width: 80px;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .event-info {
+            flex: 1;
+        }
+        
+        .event-info h4 {
+            color: #FFD700;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .event-info p {
+            color: #fff;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        
+        /* Gallery section */
+        .festival-gallery {
+            margin-top: 50px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            color: #fff;
+            font-size: 0.9rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        /* Subscribe section */
+        .subscribe-section {
+            background-color: rgba(139, 69, 19, 0.6);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .subscribe-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .subscribe-form .form-control {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            height: 50px;
+            font-size: 1.1rem;
+        }
+        
+        .subscribe-form .btn {
+            background-color: #FF4500;
+            border: none;
+            height: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .subscribe-form .btn:hover {
+            background-color: #FF6347;
+        }
+        
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .festival-image {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .festival-info {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+<div class="text-white ms-3" id ="clock-container ">
+    <strong>🕒</strong><span id="clock">--:--:--</span><br>
+    <strong>📅</strong><span id="date">--:--:--</span>
+</div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới Thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Điểm Đến</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="festivals.html">Lễ Hội & Sự Kiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="food.html">Ẩm Thực</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">Tin Tức</a></li>
+                    <li class="nav-item"><a class="nav-link" href="weather.html">Thời Tiết</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transport.html">Phương Tiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên Hệ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div>
+            <h1>Lễ Hội & Sự Kiện</h1>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Introduction -->
+        <div class="content-container">
+            <h2 class="text-center">Lễ Hội Văn Hóa Quảng Nam</h2>
+            <p>Quảng Nam không chỉ nổi tiếng với các di sản văn hóa thế giới, mà còn sở hữu một nền văn hóa phi vật thể phong phú với nhiều lễ hội độc đáo. Những lễ hội truyền thống đặc sắc này không chỉ là dịp để người dân địa phương thể hiện lòng tôn kính với tổ tiên, cầu mong một năm mới an lành, mà còn là cơ hội để du khách trải nghiệm và hiểu sâu hơn về văn hóa, con người xứ Quảng.</p>
+        </div>
+
+        <!-- Featured Festivals -->
+        <div class="content-container">
+            <h2>Lễ Hội Nổi Bật</h2>
+            
+            <div class="row g-4">
+                <!-- Festival 1 -->
+                <div class="col-lg-6">
+                    <div class="festival-card">
+                        <div class="festival-image">
+                            <img src="/images/denlonghoian.jpg" alt="Lễ hội Đèn Lồng Hội An">
+                        </div>
+                        <div class="festival-info">
+                            <span class="festival-date">Rằm hàng tháng (ngày 14-15 âm lịch)</span>
+                            <span class="festival-location">Phố cổ Hội An</span>
+                        </div>
+                        <h3>Lễ hội Đèn Lồng Hội An</h3>
+                        <p>Lễ hội Đèn lồng là một trong những sự kiện đặc sắc nhất của phố cổ Hội An, diễn ra vào mỗi dịp trăng rằm trong tháng. Vào đêm hội, toàn bộ phố cổ Hội An được thắp sáng bằng hàng ngàn chiếc đèn lồng đủ màu sắc, tạo nên khung cảnh lung linh, huyền ảo.</p>
+                        <p>Du khách có thể thả đèn hoa đăng trên sông Hoài, thưởng thức các màn biểu diễn nghệ thuật truyền thống, và tham gia các trò chơi dân gian. Đây là trải nghiệm không thể bỏ qua khi đến Hội An.</p>
+                    </div>
+                </div>
+                
+                <!-- Festival 2 -->
+                <div class="col-lg-6">
+                    <div class="festival-card">
+                        <div class="festival-image">
+                            <img src="/images/lehoibathubon.jpg" alt="Lễ hội Bà Thu Bồn">
+                        </div>
+                        <div class="festival-info">
+                            <span class="festival-date">Tháng 3 âm lịch</span>
+                            <span class="festival-location">Xã Duy Phú, huyện Duy Xuyên</span>
+                        </div>
+                        <h3>Lễ hội Bà Thu Bồn</h3>
+                        <p>Lễ hội Bà Thu Bồn là một lễ hội truyền thống lâu đời của người dân vùng sông nước Thu Bồn. Đây là dịp để tưởng nhớ công đức của Bà Thu Bồn - vị thần được xem là người bảo vệ vùng đất này và mang lại sự thịnh vượng cho người dân.</p>
+                        <p>Lễ hội có nhiều nghi thức trang nghiêm như lễ rước, lễ cúng, và các hoạt động vui chơi như hát bài chòi, đua thuyền trên sông Thu Bồn, các trò chơi dân gian... thu hút đông đảo du khách tham quan.</p>
+                    </div>
+                </div>
+                
+                <!-- Festival 3 -->
+                <div class="col-lg-6">
+                    <div class="festival-card">
+                        <div class="festival-image">
+                            <img src="/images/lehoicaungu.jpg" alt="Lễ hội Cầu Ngư">
+                        </div>
+                        <div class="festival-info">
+                            <span class="festival-date">Tháng Giêng âm lịch</span>
+                            <span class="festival-location">Các làng chài ven biển Quảng Nam</span>
+                        </div>
+                        <h3>Lễ hội Cầu Ngư</h3>
+                        <p>Lễ hội Cầu Ngư là nghi lễ truyền thống của ngư dân vùng biển Quảng Nam, thường được tổ chức vào đầu năm mới. Đây là dịp để ngư dân thể hiện lòng tôn kính và biết ơn đối với Cá Ông (cá Voi) - được xem là vị thần bảo hộ cho ngư dân trong các chuyến đi biển.</p>
+                        <p>Lễ hội bao gồm nhiều nghi thức như lễ rước Cá Ông, lễ cúng biển, và các hoạt động văn nghệ, thể thao dân gian như đua thuyền, kéo co, hát bài chòi... tạo nên không khí sôi động, vui tươi.</p>
+                    </div>
+                </div>
+                
+                <!-- Festival 4 -->
+                <div class="col-lg-6">
+                    <div class="festival-card">
+                        <div class="festival-image">
+                            <img src="/images/hanhtrinhdisan.jpg" alt="Festival Di sản Quảng Nam">
+                        </div>
+                        <div class="festival-info">
+                            <span class="festival-date">Tháng 6 dương lịch (2 năm/lần)</span>
+                            <span class="festival-location">Hội An, Mỹ Sơn và các địa điểm di sản</span>
+                        </div>
+                        <h3>Festival Di sản Quảng Nam</h3>
+                        <p>Festival Di sản Quảng Nam là sự kiện văn hóa - du lịch quy mô lớn được tổ chức 2 năm một lần, nhằm tôn vinh và quảng bá các giá trị di sản văn hóa của tỉnh Quảng Nam, đặc biệt là hai di sản văn hóa thế giới Hội An và Mỹ Sơn.</p>
+                        <p>Festival bao gồm nhiều hoạt động phong phú như lễ hội đường phố, trình diễn nghệ thuật truyền thống, triển lãm văn hóa, hội thảo về bảo tồn di sản, và nhiều hoạt động trải nghiệm văn hóa đặc sắc khác.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Calendar Section -->
+        <div class="content-container calendar-section">
+            <h2>Lịch Sự Kiện Năm 2025</h2>
+            
+            <div class="month-tabs">
+                <div class="month-tab active">Tháng 1</div>
+                <div class="month-tab">Tháng 2</div>
+                <div class="month-tab">Tháng 3</div>
+                <div class="month-tab">Tháng 4</div>
+                <div class="month-tab">Tháng 5</div>
+                <div class="month-tab">Tháng 6</div>
+                <div class="month-tab">Tháng 7</div>
+                <div class="month-tab">Tháng 8</div>
+                <div class="month-tab">Tháng 9</div>
+                <div class="month-tab">Tháng 10</div>
+                <div class="month-tab">Tháng 11</div>
+                <div class="month-tab">Tháng 12</div>
+            </div>
+            
+            <div class="calendar-container">
+                <div class="calendar-event">
+                    <div class="event-date">
+                        <div>01-03</div>
+                        <div>T1</div>
+                    </div>
+                    <div class="event-info">
+                        <h4>Tết Nguyên Đán tại Hội An</h4>
+                        <p>Địa điểm: Phố cổ Hội An</p>
+                        <p>Lễ hội đón năm mới truyền thống với nhiều hoạt động văn hóa, nghệ thuật đặc sắc như múa lân sư rồng, biểu diễn nghệ thuật dân gian, trò chơi dân gian...</p>
+                    </div>
+                </div>
+                
+                <div class="calendar-event">
+                    <div class="event-date">
+                        <div>15</div>
+                        <div>T1</div>
+                    </div>
+                    <div class="event-info">
+                        <h4>Rằm tháng Giêng - Lễ hội Đèn lồng</h4>
+                        <p>Địa điểm: Phố cổ Hội An</p>
+                        <p>Đêm rằm tháng Giêng là đêm hội đèn lồng lớn nhất trong năm tại Hội An với nhiều hoạt động đặc sắc như thả đèn hoa đăng, biểu diễn nghệ thuật ánh sáng...</p>
+                    </div>
+                </div>
+                
+                <div class="calendar-event">
+                    <div class="event-date">
+                        <div>20-22</div>
+                        <div>T1</div>
+                    </div>
+                    <div class="event-info">
+                        <h4>Lễ hội Cầu Ngư</h4>
+                        <p>Địa điểm: Làng chài Cửa Đại</p>
+                        <p>Lễ hội truyền thống của ngư dân vùng biển với nghi thức rước Cá Ông, cúng biển và các hoạt động văn nghệ dân gian đặc sắc.</p>
+                    </div>
+                </div>
+                
+                <div class="calendar-event">
+                    <div class="event-date">
+                        <div>25-27</div>
+                        <div>T1</div>
+                    </div>
+                    <div class="event-info">
+                        <h4>Hội Bài Chòi</h4>
+                        <p>Địa điểm: Huyện Thăng Bình</p>
+                        <p>Trình diễn nghệ thuật bài chòi - di sản văn hóa phi vật thể đại diện của nhân loại, với các làn điệu dân ca và trò chơi dân gian đặc trưng của miền Trung.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Festival Gallery -->
+        <div class="content-container festival-gallery">
+            <h2>Thư Viện Ảnh</h2>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="/images/lehoidenlong2.jpg" alt="Lễ hội Đèn lồng Hội An">
+                    <div class="gallery-caption">Đêm hội đèn lồng tại phố cổ Hội An</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/images/lehoicaungu2.jpg" alt="Lễ hội Cầu Ngư">
+                    <div class="gallery-caption">Nghi lễ rước Cá Ông trong Lễ hội Cầu Ngư</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/images/lehoibathubon2.jpg" alt="Lễ hội Bà Thu Bồn">
+                    <div class="gallery-caption">Lễ rước trong Lễ hội Bà Thu Bồn</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/images/hoibaichoi.jpg" alt="Hội Bài Chòi">
+                    <div class="gallery-caption">Biểu diễn Bài Chòi - Di sản văn hóa phi vật thể</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/images/cobachoduoc.jpg" alt="Lễ rước Cộ Bà Chợ Được">
+                    <div class="gallery-caption">Lễ rước cộ Bà chợ Được là một trong những lễ hội ở Quảng Nam đặc sắc, thu hút lượng lớn du khách tham gia </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/images/hanhtrinhdisan2.jpg" alt="Festival Di sản Quảng Nam">
+                    <div class="gallery-caption">Biểu diễn nghệ thuật tại Festival Di sản</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/images/letecaong.jpg" alt="Nghi lễ tế Cá Ông ">
+                    <div class="gallery-caption">Nghi lễ  tế Cá Ông tại Hội An, Quảng Nam</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/images/aodai.jpg" alt="Trình diễn áo dài">
+                    <div class="gallery-caption">Trình diễn áo dài tại Festival Di sản</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Traditional Cultural Elements -->
+        <div class="content-container">
+            <h2>Nét Văn Hóa Truyền Thống</h2>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h3>Tuồng Xứ Quảng</h3>
+                    <p>Tuồng là một loại hình nghệ thuật sân khấu truyền thống được yêu thích tại Quảng Nam. Với lối diễn xuất độc đáo cùng trang phục, hóa trang đặc sắc, Tuồng Xứ Quảng mang đến cho khán giả những câu chuyện lịch sử, dân gian đầy ý nghĩa.</p>
+                </div>
+                
+                <div class="col-md-6">
+                    <h3>Bài Chòi</h3>
+                    <p>Bài Chòi là di sản văn hóa phi vật thể đại diện của nhân loại, là sự kết hợp độc đáo giữa trò chơi dân gian và nghệ thuật ca hát. Tại Quảng Nam, Bài Chòi thường được tổ chức trong các dịp lễ hội, tạo nên không khí vui tươi, đầm ấm.</p>
+                </div>
+                
+                <div class="col-md-6">
+                    <h3>Múa Apsara Chăm Pa</h3>
+                    <p>Múa Apsara là loại hình nghệ thuật truyền thống của người Chăm, thể hiện nét đẹp văn hóa và tâm linh đặc trưng. Những điệu múa uyển chuyển, mềm mại của các vũ nữ tái hiện hình ảnh tiên nữ từ các phù điêu trên tháp Chăm.</p>
+                </div>
+                
+                <div class="col-md-6">
+                    <h3>Hò Quảng Nam</h3>
+                    <p>Hò là một loại hình dân ca đặc trưng của vùng đất Quảng Nam. Trong các lễ hội truyền thống, tiếng hò vang lên mang đến không gian văn hóa đậm đà bản sắc dân tộc, là sợi dây gắn kết cộng đồng và truyền tải giá trị văn hóa.</p>
+                </div>
+            </div>
+        </div>
+      <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: huynn.24ns@vku.udn.vn</p>
+                    <p>Điện thoại: 0812051245</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. Bản Sắc Văn Hóa Hội Tụ.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        .content-container {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px auto;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #343a40;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #495057;
+            line-height: 1.6;
+            text-align: justify;
+        }
+ 
+        .lang-gom-thanh-ha-gallery {
+            margin: 50px 0;
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .lang-gom-thanh-ha-gallery::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(145deg, rgba(255,215,0,0.1) 0%, rgba(255,140,0,0.05) 100%);
+            z-index: -1;
+            border-radius: 15px;
+        }
+        
+        .lang-gom-thanh-ha-gallery h2 {
+            margin-bottom: 35px;
+            color: #e65c00;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            padding-bottom: 15px;
+        }
+        
+        .lang-gom-thanh-ha-gallery h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #e65c00, transparent);
+        }
+        
+        .gallery-row {
+            margin-bottom: 30px;
+        }
+        
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            height: 100%;
+            transition: all 0.4s ease-in-out;
+            position: relative;
+            background-color: #fff;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(230, 92, 0, 0.2);
+        }
+        
+        .gallery-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.08);
+        }
+        
+        .gallery-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 50%);
+            opacity: 0.7;
+            transition: opacity 0.4s;
+        }
+        
+        .gallery-item:hover .gallery-image-overlay {
+            opacity: 0.5;
+        }
+        
+        .gallery-content {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .gallery-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #e65c00;
+            transition: color 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-title {
+            color: #ff8c00;
+        }
+        
+        .gallery-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #ff8c00;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(255, 140, 0, 0.3);
+        }
+        
+        .gallery-desc {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .gallery-details {
+            background-color: rgba(255, 245, 235, 0.7);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #e65c00;
+            margin-top: 10px;
+        }
+        
+        .gallery-details p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .gallery-details strong {
+            color: #e65c00;
+            font-weight: 600;
+        }
+        
+    
+        .gallery-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .feature-icon {
+            width: 28px;
+            height: 28px;
+            background-color: rgba(230, 92, 0, 0.1);
+            color: #e65c00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-row > div {
+                margin-bottom: 30px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                   <li class="nav-item"><a class="nav-link active" href="../home/index.html">Trang Chủ</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/about.html">Giới Thiệu</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/destinations.html">Điểm Đến</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/festivals.html">Lễ Hội & Sự Kiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/food.html">Ẩm Thực</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/news.html">Tin Tức</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/weather.html">Thời Tiết</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/transport.html">Phương Tiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/contact.html">Liên Hệ</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content-container">
+            <h2 id="about">Giới Thiệu</h2>
+            <p> Nằm bên sông Thu Bồn, làng gốm Thanh Hà là địa điểm tham quan mang dấu ấn đặc trưng ở Hội An. Với hơn 500 năm hình thành và phát triển, nơi đây sở hữu vẻ đẹp mộc mạc hiếm nơi nào có được. Đến làng gốm Thanh Hà, bạn sẽ như lạc vào một miền quê yên bình xa xưa nào đó!</p>
+        </div>
+    
+        <div class=" cua-dai-gallery">
+            <h2> Làng Gốm Thanh Hà: Khám Phá Làng Nghề Truyền Thống 500 Năm Tuổi </h2>
+            <div class="row gallery-row">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/langgomthanhha3.jpg" alt=" Làng Gốm Thanh Hà  " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Làng Gốm Thanh Hà </span>
+                            <h3 class="gallery-title"> Đôi Nét Về Làng Gốm Thanh Hà  </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                 
+                                </div>
+                                <span> Nổi Tiếng  </span>
+                            </div>
+                            <p class="gallery-desc">Làng gốm Thanh Hà là làng nghề truyền thống lâu đời ở Hội An, hình thành từ thế kỷ XVI. Nơi phát xuất của nghề gốm làng Thanh Hà là làng Thanh Chiêm, sau chuyển về phường Thanh Hà, thành phố Hội An như hiện nay. Thời kỳ huy hoàng nhất của làng gốm là vào thế kỷ XVI – XVII, sản phẩm của làng được mệnh danh là “thổ sản quốc gia”, dùng để tiến vua .</p>
+                            <div class="gallery-details">
+                                <p><strong> Vị Trí: </strong> đường Duy Tân, P. Thanh Hà, TP. Hội An, T. Quảng Nam, cách trung tâm phố cổ Hội An khoảng 3.5km về phía Tây.</p>
+                                <li>Ngôi làng nhỏ và bình yên này đã trải qua biết bao thăng trầm và sóng gió. Có những thời kỳ tưởng chừng như nghề gốm nơi đây bị rơi vào lãng quên. Thế nhưng, chính nhờ sự tâm huyết và lòng yêu nghề, những nghệ nhân của làng đã một lần nữa làm “sống lại” nét đẹp cũng như giữ được hồn cốt của làng gốm. </li>
+                                <li>Ngày nay, làng gốm Thanh Hà Hội An đang không ngừng chuyển mình mạnh mẽ. Làng nghề này trở thành điểm đến hấp dẫn thu hút đông đảo du khách trong và ngoài nước. Đến đây, bạn không chỉ được tìm hiểu quy trình làm gốm truyền thống mà còn có thể tự tay nhào nặn ra tác phẩm gốm độc đáo cho riêng mình. </li>
+                                <p><strong> Thời Gian Tham Quan & Giá Vé Tham Khảo: </strong>  8:00 sáng đến 17:30 mỗi ngày & Người lớn là 35.000 VNĐ/người và trẻ em là 15.000 VNĐ/người</p>
+                                <p><strong> Di Chuyển :</strong> Cách phố cổ Hội An khoảng 3km, đường đi làng gốm Thanh Hà khá dễ dàng. Xuất phát từ trung tâm thành phố, bạn có thể di chuyển theo tuyến đường Hùng Vương để đến Duy Tân. Tiếp đó, từ Duy Tân bạn tiếp tục di chuyển thêm 500m, khi gặp ngã tư thì rẽ trái là có thể đến với làng gốm này rồi. Trên tuyến đường Duy Tân cũng sẽ có bảng chỉ dẫn đường đi đến làng gốm </p>
+                             <p><strong> Phương Tiện :</strong> Về phương tiện di chuyển cũng khá đa dạng, tùy theo nhu cầu cũng như điều kiện kinh tế mà bạn có thể chọn taxi, xe ôm công nghệ hoặc thuê xe máy. Giá taxi từ trung tâm phố cổ Hội An đến làng gốm Thanh Hà dao động từ 50.000 - 70.000 VNĐ; giá thuê xe máy từ 80.000 - 100.000 VNĐ/ngày. 
+
+Tuy nhiên, theo kinh nghiệm từ nhiều khách du lịch trước đó thì để để tận hưởng trọn vẹn nhất nét thanh bình của phố cổ này, bạn nên chọn cách thuê xe đạp di chuyển đến làng gốm. Với cách này, bạn vừa có thể tận hưởng thiên nhiên, vừa có thể ngắm nhìn phố phường Hội An cực thú vị. Hiện nay tại Hội An có nhiều dịch vụ cho thuê xe đạp, bạn có thể lựa chọn thuê xe với giá 50.000 VNĐ/xe/ngày. </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/langgomthanhha4.jpg" alt=" Thăm Quan " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Trải Nghiệm  </span>
+                            <h3 class="gallery-title"> Làng Gốm Thanh Hà Có Gì ?  </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                 
+                                </div>
+                                <span> Hoạt Động</span>
+                            </div>
+                            <p class="gallery-desc"> Làng gốm Thanh Hà Hội An có sự khác biệt so với những làng gốm khác trên cả nước ở chỗ tất cả các quy trình sản xuất đều được làm thủ công hoàn toàn. Nếu có dịp đến đây, bạn nhất định không được bỏ lỡ các hoạt động cực kỳ thú vị ở làng gốm Thanh Hà .</p>
+                            <div class="gallery-details">
+                               <p><strong> Các Trải Nghiệm Hấp Dẫn :</strong>
+                            <li>Tận mắt chứng kiến kỹ thuật chuốt gốm điêu luyện của nghệ nhân làng gốm </li>
+                            <li>Tận hưởng không gian cổ kính làng gốm trên 500 tuổi </li>
+                            <li>Tự tay tạo ra tác phẩm gốm của riêng mình</li>
+                            <li>Thăm công viên đất nung Thanh Hà - thế giới gốm Việt thu nhỏ </li>                
+                            <li>Thưởng lãm và chọn quà gốm Thanh Hà, Hội An cho người thân</li>   </p>
+                            <p><strong> Địa Điểm Lưu Trú Gần Làng Gốm Thanh Hà Hội An : </strong> <li> Để thuận tiện cho việc tham quan và đi lại, các tín đồ du lịch khi đến làng gốm nên lưu trú tại các khách sạn ở phường Thanh Hà, Hội An. Hình thức lưu trú ở đây cực kỳ đa dạng, bao gồm khách sạn, nhà nghỉ, homestay và các căn villa.</li>
+                            <li> Terra Cotta Homestay </li>
+                            <li>Art Loft</li>
+                             <li>Riverside Pottery Village</li>
+                              <li>Meo’ s Homestay </li>
+                               <li>The Son Villa Hoi An </li></p>
+                               <p><strong> Thưởng Thức Ẩm Thực Địa Phương : </strong> Trong khu vực làng gốm sẽ không có nhiều hàng quán ẩm thực để bạn lựa chọn. Tuy nhiên, bạn có thể di chuyển đến phố cổ để thưởng thức ẩm thực đậm chất Hội An với giá trung bình 25,000 VND/món.</p>
+                               <li>Bánh bao - bánh vạc: quán Bông Hồng Trắng</li>
+                               <li>Mì quảng: quán Ông Hai, quán Ông Sinh, quán Hội An Quảng Bích</li>
+                               <li>Cao lầu: quán Không gian Xanh, Cao lầu Thanh, Cao lầu Liên, quán Hội An Dì Hát</li>
+                               <li>Cơm gà Hội An: quán bà Linh</li>
+                               <li>Bánh mì Hội An: bánh mì Phượng hoặc Madam Khánh</li>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/langgomthanhha5.jpg" alt=" Kinh Nghiệm" class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Kinh Nghiệm </span>
+                            <h3 class="gallery-title">  Kinh Nghiệm Du Lịch Làng Gốm Thanh Hà   </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                  
+                                </div>
+                                <span> Lưu Ý  </span>
+                            </div>
+                            <p class="gallery-desc">Trải nghiệm tham quan của bạn tại làng gốm Thanh Hà sẽ trở nên hoàn hảo và trọn vẹn hơn với những lưu ý </p>
+                            <div class="gallery-details">
+                               <p><strong> </strong>  
+                            <li>Nên tới đây du lịch vào mùng 10 tháng Giêng. Đây là thời điểm người dân làng gốm làm lễ cúng bái nên bạn sẽ được trải nghiệm nhiều hoạt động thú vị.</li>
+                        <li>Khi tham gia làm gốm, bạn không nên đến gần khu vực lò nung bởi tại đây rất nóng và cũng có thể gây nguy hiểm.</li>
+                      <li>Nên mặc những bộ trang phục thoải mái, tiện lợi và mang giày thể thao để thuận tiện cho việc đi lại cũng như tham quan làng gốm.</li>
+                    <li>Mang theo những vật dụng cần thiết như: ô, mũ, nước lọc trong quá trình tham quan bởi bạn sẽ phải đi bộ khá nhiều.</li>
+                    <li>Để tránh cái nóng nực của Hội An, bạn nên ghé thăm làng gốm Thanh Hà vào khoảng lúc 15h chiều hoặc buổi sáng từ 8h00 đến 10h00 là hợp lý nhất.</li>
+                </p>
+                       
+                       </p>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: info@goquangnam.vn</p>
+                    <p>Điện thoại: 0123 456 789</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

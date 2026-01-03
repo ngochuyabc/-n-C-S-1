@@ -1,0 +1,578 @@
+
+                <!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go QuangNam - Cù Lao Chàm</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #FFD700;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        .content-container {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px auto;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #343a40;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #495057;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        
+        .cu-lao-cham-gallery {
+            margin: 50px 0;
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .cu-lao-cham-gallery::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(145deg, rgba(255,215,0,0.1) 0%, rgba(255,140,0,0.05) 100%);
+            z-index: -1;
+            border-radius: 15px;
+        }
+        
+        .cu-lao-cham-gallery h2 {
+            margin-bottom: 35px;
+            color: #e65c00;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            padding-bottom: 15px;
+        }
+        
+        .cu-lao-cham-gallery h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #e65c00, transparent);
+        }
+        
+        .gallery-row {
+            margin-bottom: 30px;
+        }
+        
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            height: 100%;
+            transition: all 0.4s ease-in-out;
+            position: relative;
+            background-color: #fff;
+            border: 1px solid rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(230, 92, 0, 0.2);
+        }
+        
+        .gallery-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.08);
+        }
+        
+        .gallery-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 50%);
+            opacity: 0.7;
+            transition: opacity 0.4s;
+        }
+        
+        .gallery-item:hover .gallery-image-overlay {
+            opacity: 0.5;
+        }
+        
+        .gallery-content {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .gallery-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #e65c00;
+            transition: color 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-title {
+            color: #ff8c00;
+        }
+        
+        .gallery-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #ff8c00;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(255, 140, 0, 0.3);
+        }
+        
+        .gallery-desc {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .gallery-details {
+            background-color: rgba(255, 245, 235, 0.7);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #e65c00;
+            margin-top: 10px;
+        }
+        
+        .gallery-details p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .gallery-details strong {
+            color: #e65c00;
+            font-weight: 600;
+        }
+        
+        .gallery-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .feature-icon {
+            width: 28px;
+            height: 28px;
+            background-color: rgba(230, 92, 0, 0.1);
+            color: #e65c00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        /* Experience section styling */
+        .hoi-an-experiences {
+            margin: 50px 0;
+            padding: 30px 0;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .hoi-an-experiences h2 {
+            color: #e65c00;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .hoi-an-experiences h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 30%;
+            right: 30%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #e65c00, transparent);
+        }
+        
+        .experience-container {
+            padding: 0 20px;
+        }
+        
+        .experience-item {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        
+        .experience-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .experience-icon {
+            font-size: 2.5rem;
+            color: #e65c00;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .experience-content h3 {
+            font-size: 1.4rem;
+            color: #e65c00;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .experience-content p {
+            margin-bottom: 15px;
+        }
+        
+        .experience-details {
+            background-color: rgba(255, 245, 235, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #e65c00;
+        }
+        
+        .experience-details p {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .experience-details li {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        /* Footer styling */
+        footer {
+            background: linear-gradient(135deg, #343a40 0%, #121416 100%);
+            color: #fff;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        footer h5 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #FFD700;
+        }
+        
+        footer p {
+            color: #ddd;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        
+        footer hr {
+            background-color: rgba(255, 255, 255, 0.2);
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-row > div {
+                margin-bottom: 30px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+            
+            .experience-item {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="../home/index.html">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../home/about.html">Giới Thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../home/destinations.html">Điểm Đến</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../home/festivals.html">Lễ Hội & Sự Kiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../home/food.html">Ẩm Thực</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../home/news.html">Tin Tức</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../home/weather.html">Thời Tiết</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../home/transport.html">Phương Tiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../home/contact.html">Liên Hệ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content-container">
+            <h2 id="about">Giới Thiệu</h2>
+            <p>Cù Lao Chàm được UNESCO công nhận là Khu dự trữ sinh quyển thế giới nhờ hệ sinh thái phong phú, bảo tồn hơn 950 loài thủy sinh. Nơi đây cũng là một trong những điểm du lịch được yêu thích tại Quảng Nam vì vẻ đẹp hoang sơ.</p>
+        </div>
+    
+        <div class="cu-lao-cham-gallery">
+            <h2>Khám Phá Cù Lao Chàm - Khu Dự Trữ Sinh Quyển Thế Giới</h2>
+            <div class="row gallery-row">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/bien.jpg" alt="Bãi Biển " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge">Các Bãi Biển</span>
+                            <h3 class="gallery-title">Các Bãi Biển </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <span> Nổi Tiếng </span>
+                            </div>
+                            <p class="gallery-desc">Cù Lao Chàm nổi tiếng với nhiều bãi biển đẹp, cát trắng và nước xanh ngắt. Có thể kể đến bãi Ông, bãi Chồng, bãi Bìm, bãi Bắc, bãi Làng, bãi Hương, bãi Xếp. Trong đó, bãi Làng và bãi Hương nằm gần làng chài, là nơi có nhà dân và các homestay cho du khách nghỉ ngơi. Bãi Ông là địa điểm các đoàn khách thăm Cù Lao Chàm trong ngày thường dừng chân nghỉ ngơi. Ở đây có một số nhà hàng và các dịch vụ tắm nước ngọt. Đây cũng là nơi xuất phát của các trải nghiệm lặn ngắm san hô hay các trò chơi dưới nước.</p>
+                            <div class="gallery-details">
+                                <p><strong>Địa chỉ:</strong>  Thuộc thành phố Hội An, tỉnh Quảng Nam</p>
+                                <p><strong>Giờ mở cửa:</strong> Hàng ngày </p>
+                                <p><strong>Di sản:</strong>   Vào năm 2009, cụm đảo Cù Lao Chàm đã được UNESCO công nhận là khu dự trữ sinh quyển của thế giới. Nơi đây bảo tồn tới 950 loài thủy sinh. </p>
+                                <p><strong>Bãi biển đẹp : </strong> Bãi Ông , Bãi Xếp , Bãi Chồng , Bãi Hương . </p>
+                                <p><strong>Gợi ý:</strong> Có thể thuê thuyền nhỏ để dạo quanh hòn đảo và ghé thăm thời điểm đẹp nhất là mùa hè.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/eogio.jpg" alt="Eo Gió Cù Lao Chàm" class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge">Biểu tượng</span>
+                            <h3 class="gallery-title">Eo Gió Cù Lao Chàm</h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-landmark"></i>
+                                </div>
+                                <span>Phổ Biến </span>
+                            </div>
+                            <p class="gallery-desc">Eo Gió tọa lạc ở phía Đông của cụm đảo Cù Lao Chàm, cách khu dân cư Bãi Làng khoảng 3km. Đây là một điểm đến mà du khách khó lòng bỏ qua nếu muốn tìm một nơi đón bình minh lên hoặc ngắm hoàng hôn buông xuống. Eo Gió được bao bọc bởi núi non xanh biếc và biển trời rộng mênh mông, vô tận. Nơi đây như bức tường thành, bảo vệ ngư dân vững chân bám biển.</p>
+                            <div class="gallery-details">
+                                <p><strong>Vị Trí : </strong>   Nằm ở phía đông, trên trục đường ven biển thuộc bãi Hương của đảo chính Cù Lao Chàm .</p>
+                                <p><strong>Phương Tiện :</strong> Có 2 phương tiện được du khách lựa chọn khi ghé thăm nơi này là thuyền Cano và thuyền gỗ.</p>
+                                <p><strong>Thời Điểm:</strong> Thời điểm từ tháng 3 – tháng 8 là lý tưởng nhất. Bởi đây đang là mùa khô, trời nắng ráo, ít mưa, biển êm nên việc di chuyển ra đảo cũng thuận lợi.</p>
+                                <p><strong>Đặc Điểm:</strong> Eo Gió là nơi ngắm bình minh ấn tượng. Được hình thành với các vách đá nằm xung quanh 2 dãy núi cánh cung, tạo nên hình giống hõm yên ngựa nên người dân địa phương hay gọi nơi đây là Eo Gió</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/giengco.jpg" alt="Giếng Cổ " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge">Lịch Sử </span>
+                            <h3 class="gallery-title">Giếng Xóm Cấm - Giếng Cổ </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <span>Di Tích </span>
+                            </div>
+                            <p class="gallery-desc">Giếng Xóm Cấm là một trong những di tích lịch sử văn hóa lâu đời của người dân Cù Lao Chàm. Giếng nước ngọt này không chỉ là nguồn nước quý giá cho cuộc sống hàng ngày mà còn mang giá trị văn hóa, tâm linh đặc biệt với người dân địa phương.</p>
+                            <div class="gallery-details">
+                                <p><strong>Thời Gian:</strong> Có thể tham quan bất kỳ lúc nào</p>
+                                <p><strong>Đặc Điểm:</strong> Giếng Xóm Cấm có kiểu hình ống tròn sâu, thành giếng hình tròn, nền giếng hình vuông, ở mỗi góc có một trụ vuông. Diện tích trên khuôn viên giếng khoảng 15m2, đường kính miệng giếng khoảng 1,2m. Lòng giếng xây gạch tô vữa vôi, được xây theo kiểu "vành khăn." Độ sâu từ miệng giếng đến đáy giếng khoảng 5m.</p>
+                                <p><strong>Quan Niệm: </strong> Người dân Cù Lao Chàm truyền tai nhau rằng nước giếng không chỉ giải cơn khát mà còn có khả năng chữa say sóng hiệu nghiệm. Nấu nước giếng với một loại lá rừng đặc biệt của dân địa phương, người bị say sóng sẽ thấy dễ chịu.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hoi-an-experiences">
+            <h2>Trải Nghiệm Không Thể Bỏ Lỡ</h2>
+            <div class="experience-container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="experience-item">
+                            <div class="experience-content">
+                                <h3>Lặn Bình Khí Ngắm San Hô</h3>
+                                <div class="gallery-image-container mb-3">
+                                    <img src="/images/lanbinhkhi.jpg" alt="Lặn Bình Khí Ngắm San Hô" class="gallery-image">
+                                    <div class="gallery-image-overlay"></div>
+                                </div>
+                                <p>Rạn san hô là đặc thù của vùng biển đảo cù lao, là nguồn tài nguyên quý hiếm của Việt Nam. Cù Lao Chàm cũng là hòn đảo đầu tiên ở Việt Nam phát hiện ra san hô với hệ thống san hô đủ hình thù, chủng loại và trong số đó là những loại san hô vô cùng quý hiếm, cần được bảo tồn.
+                                   Thật khó có thể diễn tả được cảm xúc khi tận mắt nhìn ngắm và chạm vào những rạn san hô rực rỡ tuyệt đẹp, đầy màu sắc dưới đáy đại dương nơi mặt nước xanh trong, hiền hòa. 
+                                   Sẽ là một chuyến du lịch Cù Lao Chàm không trọn vẹn nếu bạn không trải nghiệm lặn ngắm quần thể san hô tuyệt đẹp nơi đây.</p>
+                                <div class="experience-details">
+                                    <p><strong>Địa Điểm Ngắm San Hô Đẹp:</strong> Hòn Dài, Hòn Mồ, Bãi Xếp, Bãi Bìm</p>                            
+                                    <p><strong>Hình Thức Lặn Ngắm San Hô:</strong> Lặn nổi với ống thở và kính bơi, Lặn sâu, Đi bộ ngắm san hô.</p>                           
+                                    <p><strong>Lưu Ý:</strong></p>
+                                    <ul>
+                                        <li>Đảm bảo áo phao</li>
+                                        <li>Khởi động người trước khi xuống biển để cơ thể thích nghi với nhiệt độ nước, tránh chuột rút, co cơ.</li>
+                                        <li>Khi tham gia cùng đoàn phải nghiêm túc chấp hành những chỉ dẫn của hướng dẫn viên.</li>
+                                    </ul>
+                                    <p><strong>Giá Tham Khảo:</strong></p>
+                                    <ul>
+                                        <li>Lặn nổi: 1.500.000 VNĐ/người (có hướng dẫn viên)</li>
+                                        <li>Lặn sâu: 1.800.000 VNĐ/người (có hướng dẫn viên)</li>
+                                        <li>Lặn bộ: 2.000.000 VNĐ/người (có hướng dẫn viên)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="experience-item">
+                            <div class="experience-content">
+                                <h3>Đan Võng Ngô Đồng</h3>
+                                <div class="gallery-image-container mb-3">
+                                    <img src="/images/danvongngodong.jpg" alt="Đan Võng Ngô Đồng" class="gallery-image">
+                                    <div class="gallery-image-overlay"></div>
+                                </div>
+                                <p>Ngô đồng gắn liền với đời sống hàng ngày của người dân Cù Lao Chàm từ hơn 300 năm trước, theo Ban quản lý khu bảo tồn biển Cù Lao Chàm. Trải qua nhiều đời gìn giữ và nỗ lực bảo tồn, phát huy giá trị văn hóa, nghề đan võng ngô đồng ở địa phương được Bộ Văn hóa Thể thao và Du lịch công nhận là Di sản văn hóa phi vật thể quốc gia.</p>   
+                                <p><strong>Thời Gian:</strong> Vào khoảng tháng 7, người dân trên đảo đi chọn vỏ những cây ngô đồng làm nguyên liệu đan võng, khi cây ra hoa, rụng hết lá, vỏ đủ khô để thu hoạch. Cây ngô đồng dùng làm võng phải có dáng thẳng mới cho ra sợi suôn, mềm, dai và chịu lực tốt.</p>
+                                <div class="experience-details">
+                                    <p><strong>Địa điểm:</strong> Thuộc xã đảo Tân Hiệp, thành phố Hội An, tỉnh Quảng Nam.</p>
+                                    <p><strong>Giá trị:</strong> Đây là nghề truyền thống có từ lâu đời và là di sản văn hóa phi vật thể quốc gia.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="experience-item">
+                            <div class="experience-content">
+                                <h3>Tham Quan Miếu Tổ Nghề Yến</h3>
+                                <div class="gallery-image-container mb-3">
+                                    <img src="/images/mieutongheyen.jpg" alt="Miếu Tổ Nghề Yến" class="gallery-image">
+                                    <div class="gallery-image-overlay"></div>
+                                </div>
+                                <p>T<p>Tham quan Cù Lao Chàm, bạn sẽ được thiệu về về một địa điểm có tên là Miếu tổ nghề Yến. Cũng như Khu bảo tồn biển, khu trưng bày hiện vật cổ, thì miếu tổ nghề Yến là một nơi rất đáng tham quan. Được xây dựng từ khoảng thế kỷ 19, nơi đây mục đích là để thờ Tổ nghề yến và các vị thần bảo hộ nghề. Lễ giỗ tổ cũng là một nét văn hóa tâm linh, thu hút không chỉ người địa phương mà còn rất nhiều du khách phương xa.</p>
+                <div class="experience-details">
+                    <p><strong>Vị Trí </strong>Miếu tổ nghề Yến nằm ở khu vực Bãi Hương, thuộc Hòn Lao, Cù Lao Chàm. Xét về mặt địa lý, địa điểm này thuộc xã Tân Hiệp, thành phố Hội An, tỉnh Quảng Nam, cách cảng Cửa Đại tầm 15km về phía Đông và nằm về phía Tây Nam của đảo.</p>   
+                    <p><strong>Di Chuyển  :</strong>Để đến miếu tổ nghề Yến, bạn phải đi cano đến Bãi Làng trước. Sau đó, đi bộ hoặc đi bằng xe máy đến Bãi Hương. Hoặc nếu nhanh hơn, có thể chọn đi cano chỉ mất tầm vài phút.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="experience-item">
+            <div class="experience-content">
+                <h3>Chùa Hải Tạng </h3>
+                   <img src="/images/chuahaitang.jpg" alt=" Chùa Hải Tạng " class="gallery-image">
+                <p>Chùa Hải Tạng tọa lạc ở đảo Cù Lao Chàm – một trong những địa điểm du lịch Hội An, Quảng Nam nổi tiếng. Ngôi chùa được hình thành từ rất lâu đời, có tín ngưỡng thờ Phật, thờ thánh tâm linh. Hằng năm, chùa thu hút một lượng lớn khách du lịch đến tham quan, cầu bình an, may mắn. </p>
+                <div class="experience-details">
+                    <p><strong>Thời gian:</strong> 8:00 – 17:00 hằng ngày</p>
+                    <p><strong>Giá tour tham khảo:</strong> Miễn phí </p>
+                    <p><strong>Di Chuyển :</strong> Chùa Hải Tạng nằm cách biển Cửa Đại khoảng 15km, vì vậy, để đi đến ngôi chùa này, bạn cần đi tàu xuất phát từ bến Cửa Đại, thời gian di chuyển khoảng 1 tiếng rưỡi. Nếu bạn sử dụng dịch vụ di chuyển bằng cano thì sẽ rút ngắn được thời gian hơn, chỉ cần khoảng 30 phút. </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: info@goquangnam.vn</p>
+                    <p>Điện thoại: 0123 456 789</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

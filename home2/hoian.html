@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+       body {
+    background-color: #f8f9fa;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.navbar-nav .nav-link {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    transition: color 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #FFD700;
+}
+
+.content-container {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 30px;
+    margin: 30px auto;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #343a40;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+p {
+    font-size: 1.1rem;
+    color: #495057;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.hoi-an-gallery {
+    margin: 50px 0;
+    position: relative;
+    padding: 20px 0;
+}
+
+.hoi-an-gallery::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(145deg, rgba(255,215,0,0.1) 0%, rgba(255,140,0,0.05) 100%);
+    z-index: -1;
+    border-radius: 15px;
+}
+
+.hoi-an-gallery h2 {
+    margin-bottom: 35px;
+    color: #e65c00;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+    padding-bottom: 15px;
+}
+
+.hoi-an-gallery h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #e65c00, transparent);
+}
+
+.gallery-row {
+    margin-bottom: 30px;
+}
+
+.gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    height: 100%;
+    transition: all 0.4s ease-in-out;
+    position: relative;
+    background-color: #fff;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.gallery-item:hover {
+    transform: scale(1.1) translateY(-20px); 
+    box-shadow: 0 20px 45px rgba(230, 92, 0, 0.3); 
+}
+
+.gallery-image-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-image {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+}
+
+.gallery-item:hover .gallery-image {
+    transform: scale(1.15); 
+}
+
+.gallery-content {
+    padding: 20px;
+    position: relative;
+}
+
+.gallery-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #e65c00;
+    transition: color 0.3s;
+}
+
+.gallery-item:hover .gallery-title {
+    color: #ff8c00;
+}
+
+.gallery-badge {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    background: #ff8c00;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(255, 140, 0, 0.3);
+}
+
+.gallery-desc {
+    font-size: 1rem;
+    color: #6c757d;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.gallery-details {
+    background-color: rgba(255, 245, 235, 0.7);
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 3px solid #e65c00;
+    margin-top: 10px;
+}
+
+.gallery-details p {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.gallery-details strong {
+    color: #e65c00;
+    font-weight: 600;
+}
+
+.gallery-feature {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.feature-icon {
+    width: 28px;
+    height: 28px;
+    background-color: rgba(230, 92, 0, 0.1);
+    color: #e65c00;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+}
+
+@media (max-width: 992px) {
+    .navbar-nav {
+        background-color: rgba(0, 0, 0, 0.9);
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    .gallery-image {
+        height: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery-row > div {
+        margin-bottom: 30px;
+    }
+
+    .gallery-image {
+        height: 200px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="../home/index.html">Trang Chủ</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/about.html">Giới Thiệu</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/destinations.html">Điểm Đến</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/festivals.html">Lễ Hội & Sự Kiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/food.html">Ẩm Thực</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/news.html">Tin Tức</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/weather.html">Thời Tiết</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/transport.html">Phương Tiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/contact.html">Liên Hệ</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content-container">
+            <h2 id="about">Giới Thiệu</h2>
+            <p>Quảng Nam - nơi hội tụ những danh thắng, ẩm thực và văn hóa địa phương đặc sắc. Từ phố cổ Hội An duyên dáng đến thánh địa Mỹ Sơn linh thiêng, từ biển đảo Cù Lao Chàm xanh mát đến những món ăn đặc sản nổi tiếng - tất cả tạo nên một Quảng Nam đáng để khám phá.</p>
+        </div>
+        
+        <!-- Phần Gallery Hội An - Phiên bản sinh động -->
+        <div class="hoi-an-gallery">
+            <h2>Khám Phá Hội An</h2>
+            <div class="row gallery-row">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/phoco1.jpg" alt="Phố cổ Hội An" class="gallery-image">
+                        
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge">Phổ biến</span>
+                            <h3 class="gallery-title">Phố Cổ Hội An</h3>
+                            <div class="gallery-feature">   
+                                <div class="feature-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <span>Di sản UNESCO</span>
+                            </div>
+                            <p class="gallery-desc">Dạo bước giữa những con phố đèn lồng rực rỡ, ngắm nhìn kiến trúc cổ kính hòa quyện giữa văn hóa Việt - Nhật - Hoa.</p>
+                            <div class="gallery-details">
+                                <p><strong>Địa chỉ:</strong> Trung tâm thành phố Hội An, tỉnh Quảng Nam</p>
+                                <p><strong>Giờ mở cửa:</strong> 8:00 - 22:00 hàng ngày</p>
+                                <p><strong>Di sản:</strong> Được UNESCO công nhận Di sản Văn hóa Thế giới năm 1999</p>
+                                <p><strong>Điểm nổi bật:</strong> Các ngôi nhà cổ từ thế kỷ 17-19, chợ đêm, làng nghề truyền thống</p>
+                                <p><strong>Gợi ý:</strong> Thuê xe đạp để khám phá phố cổ và các vùng nông thôn lân cận</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/chuacau.jpg" alt="Chùa Cầu Hội An" class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge">Biểu tượng</span>
+                            <h3 class="gallery-title">Chùa Cầu</h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-landmark"></i>
+                                </div>
+                                <span>Công trình lịch sử</span>
+                            </div>
+                            <p class="gallery-desc">Cây cầu gỗ huyền thoại xây dựng từ thế kỷ 17, nơi giao thoa giữa kiến trúc Nhật Bản và Việt Nam.</p>
+                            <div class="gallery-details">
+                                <p><strong>Lịch sử:</strong> Được xây dựng năm 1719 bởi thương nhân Nhật Bản</p>
+                                <p><strong>Kiến trúc:</strong> Kết hợp phong cách Việt Nam và Nhật Bản</p>
+                                <p><strong>Ý nghĩa:</strong> Biểu tượng kết nối các cộng đồng thương mại</p>
+                                <p><strong>Vị trí:</strong> Đường Trần Phú, giao với đường Nguyễn Thị Minh Khai</p>
+                                <p><strong>Đặc điểm:</strong> Con chùa kiêm cầu duy nhất ở Việt Nam, có miếu thờ thần Bắc Đế Trấn Võ</p>
+                                <p><strong>Dài x Rộng:</strong> 18m x 3m, với mái che và chỗ ngồi hai bên</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/demhoian.jpg" alt="Đêm rằm phố cổ Hội An" class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge">Đặc sắc</span>
+                            <h3 class="gallery-title">Đêm Hội An</h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <span>Đêm rằm hàng tháng</span>
+                            </div>
+                            <p class="gallery-desc">Trải nghiệm đêm huyền ảo với hàng ngàn đèn lồng thắp sáng, thả đèn hoa đăng cầu may trên sông Hoài.</p>
+                            <div class="gallery-details">
+                                <p><strong>Thời gian:</strong> Tối 14, 15 âm lịch hàng tháng</p>
+                                <p><strong>Hoạt động:</strong> Thả đèn hoa đăng, biểu diễn nhạc truyền thống</p>
+                                <p><strong>Điểm nhấn:</strong> Tắt đèn điện, thắp sáng bằng đèn lồng truyền thống</p>
+                                <p><strong>Địa điểm chính:</strong> Khu vực sông Hoài, các con phố chính trong khu phố cổ</p>
+                                <p><strong>Giá vé hoa đăng:</strong> 5.000 - 10.000 VNĐ/chiếc</p>
+                                <p><strong>Lưu ý:</strong> Đến sớm để tránh đám đông, mặc trang phục thoải mái và mang theo máy ảnh</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Phần Những Trải Nghiệm Không Thể Bỏ Lỡ Ở Hội An -->
+        <div class="hoi-an-experiences">
+            <h2>Trải Nghiệm Không Thể Bỏ Lỡ</h2>
+            <div class="experience-container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="experience-item">
+                            <div class="experience-icon">                                               
+                              
+                            </div>
+                            <div class="experience-content">
+                                <h3>Ẩm Thực Đặc Sắc</h3>
+                                
+                            <img src="/images/amthuchoian1.jpg" alt=" Ẩm Thực Hội An " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                                <p>Khám phá hương vị độc đáo của ẩm thực Hội An với Cao lầu, Mì Quảng, Bánh mì Phượng, và Bánh đập. Đừng quên thưởng thức cà phê tại các quán cà phê cổ kính nhìn ra sông Hoài.</p>
+                                <div class="experience-details">
+                                    <h5>Văn hóa ẩm thực Hội An - Nơi tinh hoa hội tụ </h5>
+                                    <p>Phố Hội mang đặc trưng của những ngôi nhà cổ có tuổi đời lên đến hàng trăm năm, ngày nay, một số ngôi nhà còn trở thành không gian thưởng thức ẩm thực và đồ uống cho du khách khi đến với vùng đất di sản. 
+
+Trong không gian hoài cổ, thơ mộng, hương vị và cách bài trí giản dị của các món ăn Hội An như đưa du khách quay ngược thời gian trở về quá khứ để hòa mình vào khung cảnh tấp nập của một thời vàng son và trải nghiệm văn hóa truyền thống đặc sắc. Ở Hội An, chỉ cần ăn một chiếc bánh bao, một chiếc bánh xèo, bánh vạc, bánh tráng hay một bát hến trộn cũng đã có thể cảm nhận được hết cái tâm tình dịu dàng của người phố Hội, những ưu ái của sông ngòi, biển khơi, đồng bằng dành tặng cho vùng đất trù phú này. </p>
+                                    <p><strong>Món nổi bật:</strong> Cao lầu, Mì Quảng, Bánh mì Phượng, Cơm gà Bà Buội</p>
+                                    
+                                    <p><strong>Địa điểm:</strong> Chợ Hội An, đường Phan Chu Trinh, đường Trần Phú</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="col-md-6">
+                        <div class="experience-item">
+                         
+
+                            </div>
+                            <div class="experience-content">
+                                <h3>Lễ Hội Đèn Lồng Hội An</h3>
+                                 <img src="/images/hoidenlong.jpg" alt=" Hội Đèn Lồng  " class="gallery-image">
+                         
+                                <p>Hội An nổi tiếng với lễ hội đèn lồng truyền thống , mang đậm nét văn hóa Phố Cổ .Lễ hội đèn lồng không chỉ là một sự kiện đặc sắc mà còn là cách người dân địa phương gìn giữ và tôn vinh nét đẹp văn hóa truyền thống. Những chiếc đèn lồng rực rỡ, đủ màu sắc treo khắp phố cổ tượng trưng cho tinh thần hiếu khách, sự gắn kết cộng đồng và niềm tự hào về một Hội An giàu giá trị văn hóa.
+
+Bên cạnh đó, đèn lồng còn mang ý nghĩa biểu tượng cho sự bình an và may mắn. Vào đêm rằm, nhiều du khách thích thú tham gia hoạt động thả đèn hoa đăng trên sông Hoài. Những ánh nến nhỏ bé lững lờ trôi theo dòng nước, mang theo những ước nguyện về hạnh phúc, sức khỏe và một tương lai tốt đẹp.
+
+.</p>
+                                <div class="experience-details">
+                                    <p><strong>Thời gian :</strong> Diễn ra vào ngày 14 và 15 âm lịch hằng tháng, rực rỡ nhất là vào đêm rằm Trung thu. </p>
+
+                                    <p><strong>Địa điểm:</strong> Phố Cổ</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="experience-item">
+                            </div>
+                            <div class="experience-content">
+                                <h3>Bảo Tàng Lịch Sử Văn hóa Hội An - Minh chứng sống động của thương cảng phồn thịnh một thời</h3>
+                                <img src="/images/baotangvanhoa.jpg" alt=" Bảo Tàng Lịch Sử Văn Hóa Hội AnAn" class="gallery-image">
+                                <p>Tìm hiểu lịch sử phong phú của Hội An thông qua các bảo tàng như Bảo tàng Văn hóa Sa Huỳnh, Bảo tàng Gốm sứ mậu dịch, Bảo tàng Lịch sử và Văn hóa Hội An.</p>
+                                <div class="experience-details">
+                                    <p><strong>Giờ mở cửa:</strong> 7:00 - 17:30 hàng ngày</p>
+                                    <p><strong>Địa điểm:</strong> Số 10B, Trần Hưng Đạo, Hội An, Quảng Nam.</p>
+                                    <p><strong>Ý nghĩa :</strong> Bảo tàng lịch sử văn hóa Hội An không chỉ đơn thuần là một địa điểm du lịch nổi tiếng mà nó còn là nơi lưu giữ, nơi chứng kiến quá trình phát triển và trường tồn của Hội An qua mọi giai đoạn. Vậy nên trước khi đến với phố cổ, bạn nên ghé đến bảo tàng, hòa mình vào dòng chảy lịch sử để cảm nhận một Hội An trọn vẹn.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="experience-item">
+                            </div>
+                            <div class="experience-content">
+                                <h3>Tour Làng Nghề</h3>
+                                <p>Khám phá các làng nghề truyền thống xung quanh Hội An như làng gốm Thanh Hà, làng mộc Kim Bồng, làng rau Trà Quế với các tour du lịch bằng thuyền hoặc xe đạp.</p>
+                                <div class="experience-details">
+                                    <p><strong>Thời gian tour:</strong> 3-4 giờ cho mỗi làng nghề</p>
+                                    <p><strong>Giá tour tham khảo:</strong> 200.000 - 350.000 VNĐ/người</p>
+                                    <p><strong>Phương tiện:</strong> Thuyền trên sông Thu Bồn hoặc xe đạp</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: info@goquangnam.vn</p>
+                    <p>Điện thoại: 0123 456 789</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

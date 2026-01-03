@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ẩm Thực - Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: url('/images/nen4.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+        
+        .hero-section {
+            background: url('/images/nen4.jpg') no-repeat center center;
+            background-size: cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        
+        .content-container {
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/api/placeholder/1600/900') no-repeat center center;
+            background-size: cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        .hero-section p {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 500;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        /* Cuisine styles */
+        .cuisine-card {
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 1px solid #8B4513;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+        
+        .cuisine-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cuisine-image {
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+        }
+        
+        .cuisine-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .cuisine-card:hover .cuisine-image img {
+            transform: scale(1.05);
+        }
+        
+        .cuisine-content {
+            padding: 20px;
+        }
+        
+        .cuisine-content h3 {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .cuisine-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #FF4500;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .cuisine-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.3);
+        }
+        
+        .cuisine-meta .origin {
+            color: #FFD700;
+        }
+        
+        .cuisine-meta .price {
+            color: #00FF00;
+            font-weight: bold;
+        }
+        
+        /* Filter styles */
+        .filter-container {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            background-color: rgba(139, 69, 19, 0.7);
+            color: white;
+            border: 1px solid #8B4513;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #FFD700;
+            color: #000;
+            border-color: #FFD700;
+        }
+        
+        /* Featured dishes */
+        .featured-dishes {
+            margin-bottom: 30px;
+        }
+        
+        .featured-title {
+            border-bottom: 2px solid #FFD700;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .dish-item {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        
+        .dish-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dish-image {
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .dish-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .dish-item:hover .dish-image img {
+            transform: scale(1.05);
+        }
+        
+        .dish-content {
+            padding: 15px;
+        }
+        
+        .dish-content h4 {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-section p {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-section p {
+                font-size: 1rem;
+            }
+            
+            .cuisine-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+ 
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+                  <li class="nav-item"><a class="nav-link" href="about.html">Giới Thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Điểm Đến</a></li>
+                    <li class="nav-item"><a class="nav-link" href="festivals.html">Lễ Hội & Sự Kiện</a></li>
+                    <li class="nav-item"><a class="nav-link active " href="food.html">Ẩm Thực</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">Tin Tức</a></li>
+                    <li class="nav-item"><a class="nav-link" href="weather.html">Thời Tiết</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transport.html">Phương Tiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên Hệ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div>
+            <h1>Ẩm Thực Quảng Nam</h1>
+            <p>Khám phá hương vị đặc trưng miền Trung</p>
+        </div>
+    </section>
+
+    
+    <div class="container">
+       
+        <div class="content-container">
+            <h2 class="text-center">Đặc Sản Địa Phương</h2>
+            <p class="text-center">Ẩm thực Quảng Nam không chỉ là nét văn hóa đặc trưng mà còn là niềm tự hào của người dân xứ Quảng. Với những món ăn đậm đà hương vị miền Trung, từ Mì Quảng nổi tiếng đến Cao Lầu độc đáo, từ bánh đập thơm ngon đến đậu hũ Trà Quế mềm mịn... tất cả đều để lại ấn tượng khó quên trong lòng thực khách.</p>
+        </div>
+
+       
+        <div class="filter-container">
+            <div class="d-flex flex-wrap justify-content-center">
+                <button class="btn filter-btn active">Tất cả</button>
+                <button class="btn filter-btn">Món Chính</button>
+                <button class="btn filter-btn">Món Nhẹ</button>
+                <button class="btn filter-btn">Bánh</button>
+                <button class="btn filter-btn">Đồ Ngọt</button>
+                <button class="btn filter-btn">Đồ Uống</button>
+            </div>
+        </div>
+
+        <div class="featured-dishes content-container">
+            <h3 class="featured-title">Món Ăn Nổi Bật</h3>
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="dish-item">
+                        <div class="dish-image">
+                            <img src="/images/miquang.jpg" alt="Mì Quảng">
+                        </div>
+                        <div class="dish-content">
+                            <h4>Mì Quảng</h4>
+                            <p>Món ăn đặc trưng nhất của Quảng Nam, được làm từ sợi mì đặc biệt và nước dùng đậm đà.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dish-item">
+                        <div class="dish-image">
+                            <img src="/images/caolau.jpg" alt="Cao Lầu">
+                        </div>
+                        <div class="dish-content">
+                            <h4>Cao Lầu</h4>
+                            <p>Món ăn đặc sản của Hội An với sợi mì được làm từ tro của cây và nước giếng Bá Lễ.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dish-item">
+                        <div class="dish-image">
+                            <img src="/images/banhdap.jpg" alt="Bánh Đập">
+                        </div>
+                        <div class="dish-content">
+                            <h4>Bánh Đập</h4>
+                            <p>Món bánh dân dã nhưng đặc sắc với lớp bánh tráng nướng giòn và bánh ướt mềm.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Danh sách món ăn -->
+        <div class="cuisine-list">
+            
+            <div class="cuisine-card">
+                <div class="cuisine-image">
+                    <img src="/images/ruouhongdao.jpg" alt="Rượu Hồng Đào ">
+                    <div class="cuisine-badge">Đặc sản nổi tiếng</div>
+                </div>
+                <div class="cuisine-content">
+                    <h3>Rượu Hồng Đào </h3>
+                    <p>Rượu hồng đào đã có từ rất lâu đời ở đất Quảng. Loại rượu này được nấu từ gạo nếp hồng Bà Rén, trải qua rất nhiều công đoạn ủ men và chưng cất thì mới được thành phẩm thức rượu quý có màu hồng với hương vị đậm đà khó quên. 
+
+                    </p>
+                    <div class="cuisine-meta">
+                        <span class="origin">Nguồn gốc: Quảng Nam</span>
+                        <span class="price">Giá trung bình: 300.000- 1.500.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cao Lầu -->
+            <div class="cuisine-card">
+                <div class="cuisine-image">
+                    <img src="/images/gatredeole.jpg" alt=" Gà Tre Đèo Le ">
+                    <div class="cuisine-badge">Đặc Sản Địa Phương </div>
+                </div>
+                <div class="cuisine-content">
+                    <h3>Gà Tre Đèo Le </h3>
+                    <p>Gà tre Đèo Le - món đặc sản trứ danh của vùng đất Quế Sơn Quảng Nam. Giống gà này được nuôi thả tự nhiên, mỗi con chưa đến 1kg nhưng phần thịt rất săn chắc, thơm, da mỏng và đặc biệt là không có mỡ. Gà tre Đèo Le có thể ủ muối, rang, luộc cùng hành tím hay thậm chí xé phay để trộn gỏi cũng rất ngon nhé!  x</p>
+
+                    <div class="cuisine-meta">
+                        <span class="origin">Nguồn gốc: Đèo Le , Quảng Nam</span>
+                        <span class="price">Giá trung bình: 30.000 - 45.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bánh Đập -->
+            <div class="cuisine-card">
+                <div class="cuisine-image">
+                    <img src="/images/banhmihoian.jpg" alt="Bánh Mì Hội An">
+                    <div class="cuisine-badge">Đặc Sản Nổi Tiếng  </div>
+                </div>
+                <div class="cuisine-content">
+                    <h3>Bánh Mì Hội An </h3>
+                    <p>Bánh mì Hội An được đánh giá là một trong những món ăn ẩm thực đường phố ngon nhất thế giới. Món bánh mì ở đây có phần nhân vô cùng đa dạng, vỏ bánh mì thơm giòn, nóng hổi, thêm các loại rau thơm, sốt chua cay khiến bao du khách thưởng thức không thể nào quên. Ở Hội An có một tiệm bánh mì nổi tiếng - bánh mì Phượng, tới đây bạn đừng quên ghé quán thưởng thức nhé!
+
+                    </p>
+                    <div class="cuisine-meta">
+                        <span class="origin">Nguồn gốc: Quảng Nam </span>
+                        <span class="price">Giá trung bình: 15.000 - 25.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hoành Thánh -->
+            <div class="cuisine-card">
+                <div class="cuisine-image">
+                    <img src="/images/hoanhthanh.jpg" alt="Hoành Thánh">
+                </div>
+                <div class="cuisine-content">
+                    <h3>Hoành Thánh</h3>
+                    <p>Hoành thánh Hội An là một món ăn có nguồn gốc từ Trung Hoa nhưng đã được biến tấu để phù hợp với khẩu vị của người Việt. Tại Hội An, hoành thánh có hai dạng phổ biến: hoành thánh chiên giòn và hoành thánh soup.</p>
+                    <p>Hoành thánh được làm từ vỏ bánh mỏng, bên trong nhân thịt băm viên nhỏ. Món soup hoành thánh được nấu với nước dùng trong, ngọt từ xương heo và tôm khô, ăn kèm với giá đỗ, rau sống và hành lá. Món này vừa thanh mát, vừa bổ dưỡng, đặc biệt thích hợp trong những ngày thời tiết se lạnh.</p>
+                    <div class="cuisine-meta">
+                        <span class="origin">Nguồn gốc: Hội An, Quảng Nam</span>
+                        <span class="price">Giá trung bình: 25.000 - 35.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bánh Vạc (White Rose) -->
+            <div class="cuisine-card">
+                <div class="cuisine-image">
+                    <img src="/images/banhvac.jpg" alt="Bánh Vạc">
+                    <div class="cuisine-badge">Bí quyết gia truyền</div>
+                </div>
+                <div class="cuisine-content">
+                    <h3>Bánh Vạc (White Rose)</h3>
+                    <p>Bánh Vạc hay còn gọi là White Rose là món bánh đặc trưng của Hội An, được làm từ bột gạo hấp với nhân tôm bên trong. Do hình dáng của bánh khi gấp lại trông giống như một bông hoa hồng trắng, nên có tên gọi là White Rose.</p>
+                    <p>Đặc biệt, bí quyết làm bánh vạc chỉ thuộc về một gia đình ở Hội An, và họ cung cấp bánh cho các nhà hàng trong thành phố. Bánh được ăn kèm với nước mắm chua ngọt và hành phi giòn, tạo nên hương vị độc đáo, tinh tế của ẩm thực Hội An.</p>
+                    <div class="cuisine-meta">
+                        <span class="origin">Nguồn gốc: Hội An, Quảng Nam</span>
+                        <span class="price">Giá trung bình: 50.000 - 70.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Đậu Hũ Trà Quế -->
+            <div class="cuisine-card">
+                <div class="cuisine-image">
+                    <img src="/images/dauhutraque.jpg" alt="Đậu Hũ Trà Quế">
+                </div>
+                <div class="cuisine-content">
+                    <h3>Đậu Hũ Trà Quế</h3>
+                    <p>Đậu hũ Trà Quế là một đặc sản được làm từ đậu nành và rau thơm Trà Quế nổi tiếng. Làng rau Trà Quế có đất đai màu mỡ, được bồi đắp từ phù sa của sông Thu Bồn, tạo cho rau thơm nơi đây một hương vị đặc biệt.</p>
+                    <p>Đậu hũ Trà Quế có màu xanh nhẹ, mùi thơm đặc trưng của rau và vị béo mịn của đậu nành. Món này thường được chế biến theo nhiều cách: chiên giòn, hấp, nấu canh hoặc làm salad. Đây là món ăn vừa thanh đạm, vừa bổ dưỡng, đặc biệt phù hợp với những ai yêu thích ẩm thực chay.</p>
+                    <div class="cuisine-meta">
+                        <span class="origin">Nguồn gốc: Trà Quế, Hội An</span>
+                        <span class="price">Giá trung bình: 30.000 - 50.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cơm gà Hội An -->
+            <div class="cuisine-card">
+                <div class="cuisine-image">
+                    <img src="/images/comgahoian.jpg" alt="Cơm gà Hội An">
+                </div>
+                <div class="cuisine-content">
+                    <h3>Cơm Gà Hội An</h3>
+                    <p>Cơm gà Hội An là một món ăn đơn giản nhưng đầy hấp dẫn, được chế biến từ gạo nấu với nước luộc gà và nghệ tạo nên màu vàng đẹp mắt. Thịt gà được xé nhỏ, da gà giòn và ăn kèm với rau răm, hành lá và các loại rau thơm khác.</p>
+                    <p>Đặc biệt, cơm gà Hội An phải ăn kèm với nước chấm đặc trưng được làm từ tỏi, ớt, gừng, chanh và các gia vị khác, tạo nên hương vị chua cay, đậm đà. Đây là món ăn được du khách yêu thích và không thể bỏ qua khi đến Hội An.</p>
+                    <div class="c q uisine-meta">
+                        <span class="origin">Nguồn gốc: Hội An, Quảng Nam</span>
+                        <span class="price">Giá trung bình: 30.000 - 50.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="cuisine-card">
+                <div class="cuisine-image">
+                    <img src="/images/bethuicaumong.jpg" alt=" Bê Thui Cầu Mống ">
+                </div>
+                <div class="cuisine-content">
+                    <h3>Bê Thui Cầu Mống </h3>
+                    <p>Bê thui Cầu Mống là một trong những đặc sản nổi tiếng ở Quảng Nam ngon nức tiếng được nhiều du khách yêu thích. Dù có thưởng thức ở bất cứ đâu nhưng bê thui Cầu Mống có nguồn gốc từ ở Điện Bàn Quảng Nam mới thực sự là ngon và chuẩn nhất. Khác biệt lớn nhất của món ăn này đó chính là phần nước chấm được pha từ mắm cá cơm, cá nục thượng hạng. </p>
+                    <div class="cuisine-meta">
+                        <span class="origin">Nguồn gốc: Quảng Nam</span>
+                        <span class="price">Giá trung bình: 200.000 - 300.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: huynn.24ns@vku.udn.vn</p>
+                    <p>Điện thoại: 0812051245</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. Bản Sắc Văn Hóa Hội Tụ .</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thời Tiết - Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: url('/images/nen7.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+        
+        .hero-section {
+            background: url('/images/nen7.jpg') no-repeat center center;
+            background-size: cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .content-container {
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/api/placeholder/1600/900') no-repeat center center;
+            background-size: cover;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        /* Weather styles */
+        .weather-overview {
+            background: linear-gradient(135deg, rgba(25, 118, 210, 0.8), rgba(66, 165, 245, 0.5));
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        .weather-card {
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .weather-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .weather-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: #FFD700;
+        }
+        
+        .temperature {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .weather-status {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #eee;
+        }
+        
+        .weather-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .weather-info-item {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .weather-info-item i {
+            margin-right: 8px;
+            color: #FFD700;
+        }
+        
+        .forecast-day {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+            height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .forecast-day:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+        
+        .forecast-day .day {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #FFD700;
+        }
+        
+        .forecast-day .forecast-icon {
+            font-size: 2.5rem;
+            margin: 10px 0;
+            color: #FFD700;
+        }
+        
+        .forecast-day .forecast-temp {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .forecast-day .max-temp {
+            color: #FF8A65;
+            font-weight: bold;
+        }
+        
+        .forecast-day .min-temp {
+            color: #90CAF9;
+            font-weight: bold;
+        }
+        
+        .weather-tips {
+            background-color: rgba(255, 193, 7, 0.2);
+            border-left: 4px solid #FFD700;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        
+        .weather-tips h4 {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+        
+        .weather-tips ul {
+            padding-left: 20px;
+        }
+        
+        .weather-tips li {
+            margin-bottom: 8px;
+        }
+        
+        .season-info {
+            margin-top: 40px;
+        }
+        
+        .season-card {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .season-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .season-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .season-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .season-card:hover .season-image img {
+            transform: scale(1.1);
+        }
+        
+        .season-content {
+            padding: 20px;
+        }
+        
+        .season-content h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .weather-map {
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .map-container {
+            height: 400px;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+        
+        /* Weather widget styling */
+        .weatherwidget-io {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            width: 100%;
+            height: 300px;
+        }
+        
+        .forecast-rows {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .forecast-rows .forecast-day {
+            flex: 1 1 calc(25% - 20px);
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .forecast-rows .forecast-day {
+                flex: 1 1 calc(33.33% - 20px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .weather-overview {
+                text-align: center;
+            }
+            
+            .weather-info {
+                justify-content: center;
+            }
+            
+            .season-image {
+                height: 180px;
+            }
+            
+            .forecast-rows .forecast-day {
+                flex: 1 1 calc(50% - 20px);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .temperature {
+                font-size: 2rem;
+            }
+            
+            .weather-status {
+                font-size: 1.1rem;
+            }
+            
+            .weather-icon {
+                font-size: 3rem;
+            }
+            
+            .season-image {
+                height: 150px;
+            }
+            
+            .forecast-rows .forecast-day {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới Thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Điểm Đến</a></li>
+                    <li class="nav-item"><a class="nav-link" href="festivals.html">Lễ Hội & Sự Kiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="food.html">Ẩm Thực</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">Tin Tức</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="weather.html">Thời Tiết</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transport.html">Phương Tiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên Hệ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="hero-section">
+        <div>
+            <h1>Thời Tiết Quảng Nam</h1>
+            <p>Thông tin dự báo và mẹo du lịch theo mùa</p>
+        </div>
+    </section>
+
+    
+    <div class="container">
+        
+        <div class="content-container">
+            <h2 class="text-center">Thông Tin Thời Tiết</h2>
+            <p class="text-center mb-4">Cập nhật thông tin thời tiết tại Quảng Nam để lên kế hoạch cho chuyến đi của bạn. Quảng Nam có khí hậu nhiệt đới gió mùa, với hai mùa rõ rệt: mùa khô (từ tháng 2 đến tháng 8) và mùa mưa (từ tháng 9 đến tháng 1). Thời điểm lý tưởng để tham quan Quảng Nam là từ tháng 2 đến tháng 4 khi thời tiết dễ chịu nhất.</p>
+            
+            <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự báo 7 ngày</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #222;
+            color: #fff;
+        }
+        
+        .forecast-container {
+            margin: 30px 0;
+        }
+        
+        .forecast-day {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+            height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .forecast-day:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+        
+        .forecast-day .day {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #FFD700;
+            font-size: 1.2rem;
+        }
+        
+        .forecast-day .date {
+            color: #ddd;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .forecast-day .forecast-icon {
+            font-size: 2.5rem;
+            margin: 15px 0;
+            color: #FFD700;
+        }
+        
+        .forecast-day .weather-status {
+            color: #fff;
+            margin: 10px 0;
+            font-size: 1rem;
+        }
+        
+        .forecast-day .forecast-temp {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .forecast-day .max-temp {
+            color: #FF8A65;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .forecast-day .min-temp {
+            color: #90CAF9;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .forecast-day .weather-info {
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .forecast-day .weather-info div {
+            margin-bottom: 5px;
+        }
+        
+        h3.section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #FFD700;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+            <div class="weather-overview">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h3>Dự báo thời tiết hiện tại</h3>
+                        <div class="d-flex align-items-center">
+                            <div class="weather-icon">
+                                <i class="fas fa-cloud-sun"></i>
+                            </div>
+                            <div class="ms-4">
+                                <div class="temperature">28°C</div>
+                                <div class="weather-status">Mây rải rác, có nắng</div>
+                                <div>Hội An, Quảng Nam</div>
+                                <div>Cập nhật lần cuối: 15/05/2025 - 08:00</div>
+                            </div>
+                        </div>
+                        <div class="weather-info">
+                            <div class="weather-info-item">
+                                <i class="fas fa-temperature-high"></i>
+                                <span>Cao: 31°C</span>
+                            </div>
+                            <div class="weather-info-item">
+                                <i class="fas fa-temperature-low"></i>
+                                <span>Thấp: 24°C</span>
+                            </div>
+                            <div class="weather-info-item">
+                                <i class="fas fa-wind"></i>
+                                <span>Gió: 12 km/h</span>
+                            </div>
+                            <div class="weather-info-item">
+                                <i class="fas fa-tint"></i>
+                                <span>Độ ẩm: 75%</span>
+                            </div>
+                            <div class="weather-info-item">
+                                <i class="fas fa-umbrella"></i>
+                                <span>Khả năng mưa: 20%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="weather-tips">
+                            <h4><i class="fas fa-lightbulb"></i> Mẹo cho hôm nay</h4>
+                            <ul>
+                                <li>Thời tiết lý tưởng để tham quan phố cổ Hội An</li>
+                                <li>Mang theo kem chống nắng và mũ khi đi ra ngoài</li>
+                                <li>Buổi chiều có thể có mưa rào nhẹ, mang theo áo mưa</li>
+                                <li>Nhiệt độ buổi tối dễ chịu, phù hợp cho dạo phố đêm</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="mb-4">Dự báo 7 ngày tới</h3>
+            
+           >
+            <div class="row">
+                <div class="col-12">
+                    <a class="weatherwidget-io" href="https://forecast7.com/en/15d54108d02/quang-nam-province/" data-label_1="QUẢNG NAM" data-label_2="WEATHER" data-theme="original">QUẢNG NAM WEATHER</a>
+                    <script>
+                    !function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src='https://weatherwidget.io/js/widget.min.js';fjs.parentNode.insertBefore(js,fjs);}}(document,'script','weatherwidget-io-js');
+                    </script>
+                </div>
+            </div>
+            
+            <div class="season-info">
+                <h3 class="text-center mb-4">Thời tiết theo mùa tại Quảng Nam</h3>
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="season-card">
+                            <div class="season-image">
+                                <img src="/images/muakho.jpg" alt="Mùa khô tại Quảng Nam">
+                            </div>
+                            <div class="season-content">
+                                <h3>Mùa Khô (Tháng 2 - Tháng 8)</h3>
+                                <p>Đây là thời gian phù hợp nhất để tham quan các điểm du lịch tại Quảng Nam. Nhiệt độ dao động từ 25°C đến 35°C với lượng mưa ít. Tháng 2 đến tháng 4 là khoảng thời gian lý tưởng nhất với thời tiết mát mẻ, ít mưa và phù hợp cho các hoạt động ngoài trời.</p>
+                                <p><strong>Điểm đến gợi ý:</strong> Phố cổ Hội An, Thánh địa Mỹ Sơn, Bãi biển Cửa Đại, Cù Lao Chàm.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="season-card">
+                            <div class="season-image">
+                                <img src="/images/muamua.jpg" alt="Mùa mưa tại Quảng Nam">
+                            </div>
+                            <div class="season-content">
+                                <h3>Mùa Mưa (Tháng 9 - Tháng 1)</h3>
+                                <p>Đây là mùa có lượng mưa cao, đặc biệt từ tháng 10 đến tháng 12. Nhiệt độ dao động từ 19°C đến 24°C. Một số khu vực có thể bị ngập lụt và các hoạt động ngoài trời có thể bị hạn chế. Tuy nhiên, cảnh quan thiên nhiên sẽ xanh tươi hơn và có ít khách du lịch hơn.</p>
+                                <p><strong>Điểm đến gợi ý:</strong> Bảo tàng, các làng nghề truyền thống, thưởng thức ẩm thực địa phương.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="weather-map">
+                <h3 class="text-center mb-4">Bản đồ thời tiết Quảng Nam</h3>
+                <div class="map-container">
+                    <img src="/images/bandothoitiet.jpg" alt="Bản đồ thời tiết Quảng Nam" class="map-placeholder">
+                </div>
+            </div>
+
+            <div class="weather-tips">
+                <h3><i class="fas fa-lightbulb"></i> Mẹo du lịch theo thời tiết</h3>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="weather-card">
+                            <h4>Những điều cần lưu ý khi đi vào mùa mưa</h4>
+                            <ul>
+                                <p>Mang theo áo mưa hoặc ô gấp tiện lợi</p>
+                                <p>Nên chọn khách sạn ở khu vực cao ráo</p>
+                                <p>Theo dõi dự báo bão lụt trước khi đi</p>
+                                <p>Nên có kế hoạch dự phòng cho các hoạt động trong nhà</p>
+                                <p>Mang giày dép phù hợp với thời tiết mưa</p>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="weather-card">
+                            <h4>Những điều cần lưu ý khi đi vào mùa nắng</h4>
+                            <ul>
+                                <p>Mang theo kem chống nắng, mũ rộng vành</p>
+                                <p>Uống nhiều nước để tránh mất nước</p>
+                                <p>Tránh tham quan vào lúc trưa nắng gắt</p>
+                                <p>Mặc quần áo nhẹ, thoáng khí, dễ khô</p>
+                                <p>Nên mang theo kính râm để bảo vệ mắt</p>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: huynn@vku.udn.vn</p>
+                    <p>Điện thoại: 0812051245</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. Bản Sắc Văn Hóa Hội Tụ.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

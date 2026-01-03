@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Video Tự Động Phát</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    .nav-item.dropdown:hover .dropdown-menu {
+      display: block;
+      margin-top: 0;
+    }
+    iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .noidung {
+      position: relative;
+      color: white;
+      text-align: center;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2em;
+      font-family: Arial, sans-serif;
+    }
+    .skip-btn {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 10;
+      transition: background-color 0.3s;
+    }
+    .skip-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+
+  <nav class="navbar">
+    <div class="container">
+      <div class="menu-toggle" id="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Trang Chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Giới Thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinations.html">Điểm Đến</a></li>
+          <li class="nav-item"><a class="nav-link" href="festivals.html">Lễ Hội & Sự Kiện</a></li>
+          <li class="nav-item"><a class="nav-link" href="food.html">Ẩm Thực</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">Tin Tức</a></li>
+          <li class="nav-item"><a class="nav-link" href="weather.html">Thời Tiết</a></li>
+          <li class="nav-item"><a class="nav-link" href="transport.html">Phương Tiện</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Liên Hệ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+ <iframe 
+  src="https://www.youtube.com/embed/JmqtbFAtSHY?autoplay=1&mute=1&controls=0&loop=1&start=9&end=192&playlist=JmqtbFAtSHY" 
+  frameborder="0" 
+  allow="autoplay; encrypted-media" 
+  allowfullscreen
+  style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none;">
+</iframe>
+
+  <div class="noidung">
+    <h1>Chào Mừng Bạn Đến Với Vùng Đất Quảng Nam </h1>
+    <p> Hãy Cùng Mình Khám Phá  Nhé ! </p>
+    <button class="skip-btn" onclick="window.location.href='index.html'">Bỏ qua</button>
+  </div>
+
+</body>
+</html>

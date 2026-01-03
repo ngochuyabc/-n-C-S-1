@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        .content-container {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px auto;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #343a40;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #495057;
+            line-height: 1.6;
+            text-align: justify;
+        }
+  
+        .rung-dua-bay-mau-gallery {
+            margin: 50px 0;
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .rung-dua-bay-mau-gallery::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(145deg, rgba(255,215,0,0.1) 0%, rgba(255,140,0,0.05) 100%);
+            z-index: -1;
+            border-radius: 15px;
+        }
+        
+        .rung-dua-bay-mau-gallery h2 {
+            margin-bottom: 35px;
+            color: #e65c00;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            padding-bottom: 15px;
+        }
+        
+        .hoi-an-gallery h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #e65c00, transparent);
+        }
+        
+        .gallery-row {
+            margin-bottom: 30px;
+        }
+        
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            height: 100%;
+            transition: all 0.4s ease-in-out;
+            position: relative;
+            background-color: #fff;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(230, 92, 0, 0.2);
+        }
+        
+        .gallery-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.08);
+        }
+        
+        .gallery-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 50%);
+            opacity: 0.7;
+            transition: opacity 0.4s;
+        }
+        
+        .gallery-item:hover .gallery-image-overlay {
+            opacity: 0.5;
+        }
+        
+        .gallery-content {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .gallery-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #e65c00;
+            transition: color 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-title {
+            color: #ff8c00;
+        }
+        
+        .gallery-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #ff8c00;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(255, 140, 0, 0.3);
+        }
+        
+        .gallery-desc {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .gallery-details {
+            background-color: rgba(255, 245, 235, 0.7);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #e65c00;
+            margin-top: 10px;
+        }
+        
+        .gallery-details p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .gallery-details strong {
+            color: #e65c00;
+            font-weight: 600;
+        }
+        
+    
+        .gallery-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .feature-icon {
+            width: 28px;
+            height: 28px;
+            background-color: rgba(230, 92, 0, 0.1);
+            color: #e65c00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-row > div {
+                margin-bottom: 30px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="../home/index.html">Trang Chủ</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/about.html">Giới Thiệu</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/destinations.html">Điểm Đến</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/festivals.html">Lễ Hội & Sự Kiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/food.html">Ẩm Thực</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/news.html">Tin Tức</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/weather.html">Thời Tiết</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/transport.html">Phương Tiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/contact.html">Liên Hệ</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content-container">
+            <h2 id="about">Giới Thiệu</h2>
+            <p> Là một trong những khu du lịch sinh thái nổi tiếng của Hội An, rừng dừa Bảy Mẫu là địa điểm được nhiều du khách ghé thăm. Đến với nơi đây, bạn sẽ được tận hưởng không khí trong lành của rừng dừa tươi xanh cùng những giây phút ngồi thuyền du ngoạn yên bình thong dong.</p>
+        </div>
+    
+        <div class=" rung-dua-bay-mau-gallery">
+            <h2>Rừng Dừa Bảy Mẫu - Miền Tây Giữa Lòng Phố Hội .</h2>
+            <div class="row gallery-row">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/rungdua1.jpg" alt=" Rừng Dừa Bảy Mẫu " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Thác Grang </span>
+                            <h3 class="gallery-title"> Giới Thiệu Về Rừng Dừa Bảy Mẫu</h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                 
+                                </div>
+                                <span> Thiên Nhiên   </span>
+                            </div>
+                            <p class="gallery-desc"> Trong hành trình khám phá du lịch Quảng Nam với rất nhiều những điểm đến thú vị, thác Grăng sẽ là điểm dừng chân đầy mới mẻ và hấp dẫn. </p>
+                            <div class="gallery-details">
+                                <p><strong> Vị Trí : </strong> x tọa lạc tại địa chỉ Tổ 2, thôn Cần Nhân, xã Cẩm Thanh, thành phố Hội An, tỉnh Quảng Nam. </p>
+                                <p><strong> Giờ Mở Cửa :</strong> 7h:30- 18h:00. </li>
+                                    <p><strong> Đặc Điểm : </strong> Khu du lịch rừng dừa Bảy Mẫu nằm cách phố cổ Hội An khoảng 3km và cách Đà Nẵng 31km. Với diện tích hơn 100 ha, Rừng dừa Bảy Mẫu nằm cạnh ba con sông nổi tiếng: sông Hoài, sông Thu Bồn và sông Đế Võng. Khí hậu nhiệt đới thuận lợi và dòng nước lợ rất thích hợp cho sự phát triển của dừa nước, hòa với hình ảnh sông nước hữu tình tạo cho du khách cảm giác như đang ở một tỉnh nào đó thuộc miền Tây hiền hòa, mộc mạc.</p>
+                                    <p><strong>Lịch Sử Hình Thành Rừng Dừa Bảy Mẫu</strong> : Theo truyền thống địa phương, rừng dừa Cẩm Thanh đã có lịch sử tồn tại khoảng 200 năm. Vào thời kỳ đầu, người di cư từ miền Tây Nam Bộ đã mang giống dừa nước đến đây và trồng trên vùng đất màu mỡ. Điều kiện thuận lợi đã giúp cây dừa phát triển mạnh mẽ, hình thành nên khu rừng rộng khoảng 7 mẫu (7ha). Từ đó, tên gọi rừng dừa Bảy Mẫu ra đời, dù diện tích hiện tại đã mở rộng lên đến 100 ha.</p>
+                                    <LI>Trong thời kỳ kháng chiến, rừng dừa Bảy Mẫu Hội An là nơi lập căn cứ địa cách mạng của quân ta trong những năm kháng chiến chống thực dân Pháp và đế quốc Mỹ. Với địa hình kín đáo được che phủ bởi rừng dừa nước và chiến lược thông minh mà quân ta dù yếu thế hơn nhưng vẫn mang về nhiều thắng lợi và chiến công hiển hách trước quân thù. Ngày nay, rừng dừa Bảy Mẫu, hay còn được biết đến là rừng dừa Cẩm Thanh, đã trở thành một điểm du lịch sinh thái nổi tiếng.</LI>
+                                    <P><STRONG> Thời Điểm Nào Lý Tưởng Để Khám Phá Rừng Dừa Bảy Mẫu :</STRONG> <LI>- Từ tháng 2 đến tháng 6: Đây là thời điểm lý tưởng với thời tiết mát mẻ, khô ráo, không có nắng gắt, rất thích hợp cho việc tham quan và tận hưởng không khí trong lành của khu rừng.</LI></P>
+                                    <LI>- Từ tháng 5 đến tháng 7: Trong khoảng thời gian này, Hội An tổ chức nhiều lễ hội đặc sắc, bạn có thể kết hợp tham quan rừng dừa với việc thưởng thức không khí lễ hội và ngắm đèn lồng. Tuy nhiên, lưu ý rằng thời tiết có thể khá nóng và nắng gắt.</LI>
+                                    <LI>- Từ tháng 8 đến tháng 11: Thời điểm này có khí hậu mát mẻ và ít mưa. Bạn nên đến vào dịp trăng rằm để tham gia lễ hội thả hoa đăng hấp dẫn, tạo thêm những trải nghiệm thú vị trong chuyến đi.</LI>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/rungdua2.jpg" alt=" Rừng Dừa Bảy Mẫu   " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Trải Nghiệm  </span>
+                            <h3 class="gallery-title"> Rừng Dừa Bảy Mẫu Có Gì Thú Vị?   </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                 
+                                </div>
+                                <span> Hoạt Động</span>
+                            </div>
+                            <p class="gallery-desc">Rừng dừa Bảy Mẫu được mệnh danh miền Tây sông nước thứ hai của Việt Nam. Đã không ít du khách bất ngờ khi lần đầu chiêm ngưỡng địa danh tựa như miền Tây lại xuất hiện giữa mảnh đất miền Trung vốn rất đặc trưng với gió và biển.Đến thăm rừng dừa, bạn sẽ được trải nghiệm các hoạt động giải trí dân gian cùng những màn biểu diễn dưới nước vô cùng sống động.</p>
+                            <div class="gallery-details">
+                               <p><strong> Các Trải Nghiệm Hấp Dẫn :</strong>
+                            <li> Ngồi thuyền thúng du ngoạn, ngắm cảnh rừng dừa</li>
+                            <li> Chiêm ngưỡng màn trình diễn múa thúng giữa sông </li>
+                            <li> Trải nghiệm vô số những trò chơi dân gian thú vị</li>  
+                            <LI> Làm quà lưu niệm thủ công từ lá dừa</LI>   
+                            <LI> Câu cá ở rừng dừa</LI>           
+                            <LI>Thưởng thức những màn quăng chài lưới cá nghệ thuật</LI>           
+                            <p><strong> Ẩm Thực Ở Rừng Dừa Bảy Mẫu : </strong> <li>Các loại cá nướng</li>
+                            <li>Chè dừa nước</li>
+                        <li> Nộm hoa chuối</li>
+                    <li>Thịt nướng cuộn lá bắp</li></p>
+                      
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/rungdua3.jpg" alt="  " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Kinh Nghiệm  </span>
+                            <h3 class="gallery-title">   Tham Quan Rừng Dừa Cần Chuẩn Bị Những Gì?</h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                  
+                                </div>
+                                <span> Lưu Ý  </span>
+                            </div>
+                            <p class="gallery-desc">Để có thể tận hưởng trọn vẹn chuyến tham quan rừng dừa Bảy Mẫu, bạn cần chuẩn bị theo một ít món đồ mang theo bên người. </p>
+                            <div class="gallery-details">
+                           <P><STRONG></STRONG><li>Một ít đồ ăn khô và nước uống để việc ngắm cảnh không bị gián đoạn vì cơn đói bụng.</li>
+                        <li>    Một chiếc điện thoại hoặc máy ảnh để lưu lại những hình ảnh tươi đẹp, bình dị của rừng dừa Bảy Mẫu</li></P>
+                        <li>Một chiếc nón để che đầu vì hầu hết các hoạt động đều diễn ra ngoài trời.</li>
+                        <li>Một chiếc ô nhỏ trong túi xách hoặc nón lá để phòng những hôm trời chuyển mưa</li>
+                        <li>Thuốc phòng say sóng vì điểm nhấn của chuyến tham quan chính là những giây phút được ngồi thuyền thúng ngắm hàng dừa xanh ngát.</li>
+                        <p><strong>Trang phục phù hợp khi tham quan rừng dừa Bảy Mẫu :</strong> <li>Các hoạt động vui chơi và trải nghiệm của bạn ở rừng dừa Bảy Mẫu diễn ra hầu hết ở trên thuyền thúng và dưới nước, không gian ở đây cũng rất dân dã và mộc mạc, nên bạn chỉ cần diện những bộ trang phục thoải mái để việc vui chơi diễn ra thoải mái hơn.</li></p>
+                          
+                       
+                       </p>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: info@goquangnam.vn</p>
+                    <p>Điện thoại: 0123 456 789</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

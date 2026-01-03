@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Hệ - Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: url('nen9.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+        
+        .hero-section {
+            background: url('nen9.jpg') no-repeat center center;
+            background-size: cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .content-container {
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        .contact-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/api/placeholder/1600/400') no-repeat center center;
+            background-size: cover;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+        
+        .contact-header h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        .contact-header p {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 500;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 0;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .contact-form {
+            margin-bottom: 30px;
+        }
+        
+        .form-control {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 4px;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            transition: box-shadow 0.3s;
+        }
+        
+        .form-control:focus {
+            box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25);
+            background-color: #fff;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+        }
+        
+        .btn-submit {
+            background-color: #FF4500;
+            border: none;
+            font-weight: bold;
+            padding: 10px 25px;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+            border-radius: 4px;
+        }
+        
+        .btn-submit:hover {
+            background-color: #FF6347;
+        }
+        
+        .contact-info-box {
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 1px solid #8B4513;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .contact-info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .contact-info-box h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .contact-info-box p {
+            color: #fff;
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info-box i {
+            color: #FFD700;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .social-links {
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 215, 0, 0.2);
+            border-radius: 50%;
+            margin-right: 10px;
+            text-align: center;
+            line-height: 40px;
+            color: #FFD700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: #FFD700;
+            color: #000;
+            transform: translateY(-3px);
+        }
+        
+        .map-container {
+            height: 350px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            color: #FFD700;
+        }
+        
+        .faq-section {
+            margin-top: 40px;
+        }
+        
+        .accordion-item {
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 1px solid #8B4513;
+            margin-bottom: 10px;
+        }
+        
+        .accordion-button {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #FFD700;
+            font-weight: bold;
+            padding: 15px 20px;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(139, 69, 19, 0.7);
+            color: #FFD700;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: #8B4513;
+        }
+        
+        .accordion-body {
+            color: #fff;
+            padding: 15px 20px;
+        }
+        
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .contact-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .contact-header p {
+                font-size: 1.2rem;
+            }
+            
+            .map-container {
+                height: 300px;
+                margin-top: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .contact-header h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-header p {
+                font-size: 1rem;
+            }
+            
+            .map-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới Thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Điểm Đến</a></li>
+                    <li class="nav-item"><a class="nav-link" href="festivals.html">Lễ Hội & Sự Kiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="food.html">Ẩm Thực</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">Tin Tức</a></li>
+                    <li class="nav-item"><a class="nav-link" href="weather.html">Thời Tiết</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transport.html">Phương Tiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên Hệ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Header -->
+    <div class="container mt-4">
+        <div class="contact-header">
+            <h1>Liên Hệ Với Chúng Tôi</h1>
+            <p>Chúng tôi luôn sẵn sàng hỗ trợ bạn mọi thông tin về du lịch Quảng Nam</p>
+        </div>
+    </div>
+
+    <!-- Nội dung chính -->
+    <div class="container">
+        <div class="row">
+            <!-- Form liên hệ -->
+            <div class="col-lg-7">
+                <div class="content-container contact-form">
+                    <h2>Gửi Tin Nhắn Cho Chúng Tôi</h2>
+                    <p>Hãy điền thông tin của bạn vào mẫu dưới đây, chúng tôi sẽ phản hồi trong thời gian sớm nhất.</p>
+                    
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Họ và tên</label>
+                                    <input type="text" class="form-control" id="name" placeholder="Nhập họ và tên của bạn" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" placeholder="Nhập địa chỉ email của bạn" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Số điện thoại</label>
+                                    <input type="tel" class="form-control" id="phone" placeholder="Nhập số điện thoại của bạn">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">Chủ đề</label>
+                                    <select class="form-control" id="subject" required>
+                                        <option value="" selected disabled>Chọn chủ đề</option>
+                                        <option value="tour">Thông tin tour</option>
+                                        <option value="booking">Đặt tour</option>
+                                        <option value="feedback">Góp ý, phản hồi</option>
+                                        <option value="partnership">Hợp tác kinh doanh</option>
+                                        <option value="other">Khác</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Nội dung tin nhắn</label>
+                            <textarea class="form-control" id="message" placeholder="Nhập nội dung tin nhắn của bạn" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-submit">Gửi Tin Nhắn</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Thông tin liên hệ -->
+            <div class="col-lg-5">
+                <div class="content-container">
+                    <div class="contact-info-box">
+                        <h3>Thông Tin Liên Hệ</h3>
+                        <p><i class="bi bi-geo-alt"></i> Địa chỉ: 123 Đường Phan Châu Trinh, TP. Tam Kỳ, Quảng Nam</p>
+                        <p><i class="bi bi-telephone"></i> Điện thoại: 0123 456 789</p>
+                        <p><i class="bi bi-envelope"></i> Email: info@goquangnam.vn</p>
+                        <p><i class="bi bi-clock"></i> Giờ làm việc: 8:00 - 17:30 (Thứ 2 - Thứ 6)</p>
+                        <p><i class="bi bi-clock"></i> Thứ 7, Chủ nhật: 8:00 - 12:00</p>
+                        
+                        <h3 class="mt-4">Kết Nối Với Chúng Tôi</h3>
+                        <div class="social-links">
+                            <a href="#"><i class="bi bi-facebook"></i></a>
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-youtube"></i></a>
+                            <a href="#"><i class="bi bi-tiktok"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="map-container mt-4">
+                        <div class="map-placeholder">
+                            <p>Bản đồ đến văn phòng Go QuangNam</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="col-12">
+                <div class="content-container faq-section">
+                    <h2 class="text-center">Câu Hỏi Thường Gặp</h2>
+                    
+                    <div class="accordion mt-4" id="contactFaq">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Làm thế nào để đặt tour du lịch tại Quảng Nam?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#contactFaq">
+                                <div class="accordion-body">
+                                    Bạn có thể đặt tour du lịch tại Quảng Nam thông qua nhiều cách: Điền form liên hệ trên trang web của chúng tôi, gọi điện trực tiếp đến số hotline 0123 456 789, gửi email đến info@goquangnam.vn hoặc đến trực tiếp văn phòng của chúng tôi tại địa chỉ 123 Đường Phan Châu Trinh, TP. Tam Kỳ, Quảng Nam.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Thời gian nào là lý tưởng để du lịch Quảng Nam?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#contactFaq">
+                                <div class="accordion-body">
+                                    Thời gian lý tưởng để du lịch Quảng Nam là từ tháng 2 đến tháng 4 và từ tháng 8 đến tháng 10. Đây là những tháng có thời tiết đẹp, ít mưa và nhiệt độ dễ chịu. Tránh đến vào mùa mưa (tháng 10 đến tháng 12) vì có thể gặp nguy cơ lũ lụt và bão.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Cần bao nhiêu ngày để khám phá hết Quảng Nam?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#contactFaq">
+                                <div class="accordion-body">
+                                    Để khám phá đầy đủ các điểm đến chính tại Quảng Nam như Hội An, Mỹ Sơn, Cù Lao Chàm và một số điểm khác, bạn nên dành ít nhất 3-5 ngày. Tuy nhiên, nếu muốn trải nghiệm sâu hơn về văn hóa và cuộc sống địa phương, bạn có thể cân nhắc lưu trú từ 5-7 ngày.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    Các phương tiện di chuyển phổ biến tại Quảng Nam?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#contactFaq">
+                                <div class="accordion-body">
+                                    Tại Quảng Nam, bạn có thể di chuyển bằng nhiều phương tiện như: taxi, xe máy, xe đạp (phổ biến tại Hội An), xe buýt công cộng, và dịch vụ xe ôm công nghệ. Để thuận tiện nhất, bạn có thể thuê xe máy hoặc sử dụng dịch vụ taxi/xe ôm công nghệ. Chúng tôi cũng cung cấp dịch vụ đưa đón và hướng dẫn viên cho các tour du lịch.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    Làm thế nào để trở thành đối tác của Go QuangNam?
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#contactFaq">
+                                <div class="accordion-body">
+                                    Chúng tôi luôn mở rộng mạng lưới đối tác trong lĩnh vực du lịch, ẩm thực, lưu trú và dịch vụ. Để trở thành đối tác của Go QuangNam, vui lòng gửi thông tin đề xuất hợp tác đến email partnership@goquangnam.vn hoặc liên hệ trực tiếp với bộ phận hợp tác kinh doanh qua số điện thoại 0123 456 789.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: info@goquangnam.vn</p>
+                    <p>Điện thoại: 0123 456 789</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</body>
+</html>

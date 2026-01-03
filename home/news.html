@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin Tức - Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    
+    <style>
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: url('/images/nen6.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+        
+        .hero-section {
+            background: url('/images/nen6.jpg') no-repeat center center;
+            background-size: cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .content-container {
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+
+        .navbar-nav .nav-link.active {
+            color: #FFD700;
+            border-bottom: 2px solid #FFD700;
+        }
+        
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/api/placeholder/1600/400') no-repeat center center;
+            background-size: cover;
+            padding: 80px 0;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        /* News specific styles */
+        .news-categories {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .news-categories h3 {
+            color: #FFD700;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #8B4513;
+            padding-bottom: 10px;
+        }
+        
+        .news-categories ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .news-categories li {
+            margin-bottom: 10px;
+        }
+        
+        .news-categories a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            display: block;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        .news-categories a:hover, 
+        .news-categories a.active {
+            color: #FFD700;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .news-search {
+            margin-top: 20px;
+        }
+        
+        .news-search input {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid #8B4513;
+            color: #fff;
+        }
+        
+        .news-search input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .news-search button {
+            background-color: #FF4500;
+            border: none;
+            color: #fff;
+            transition: background-color 0.3s;
+        }
+        
+        .news-search button:hover {
+            background-color: #FF6347;
+        }
+        
+        .news-item {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid rgba(139, 69, 19, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .news-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .news-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .news-item:hover .news-image img {
+            transform: scale(1.05);
+        }
+        
+        .news-content {
+            padding: 20px;
+        }
+        
+        .news-date {
+            color: #FFD700;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .news-title {
+            color: #FFD700;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .news-excerpt {
+            color: #fff;
+            margin-bottom: 15px;
+        }
+        
+        .news-link {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+        
+        .news-link:hover {
+            color: #FFA500;
+            text-decoration: underline;
+        }
+        
+        .featured-news {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/api/placeholder/1200/500') no-repeat center center;
+            background-size: cover;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            min-height: 350px;
+            display: flex;
+            align-items: flex-end;
+            transition: transform 0.3s;
+        }
+        
+        .featured-news:hover {
+            transform: translateY(-5px);
+        }
+        
+        .featured-content {
+            width: 100%;
+        }
+        
+        .featured-tag {
+            background-color: #FF4500;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .featured-date {
+            color: #FFD700;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .featured-title {
+            color: #fff;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+        
+        .featured-excerpt {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .featured-link {
+            background-color: #FFD700;
+            color: #000;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            display: inline-block;
+        }
+        
+        .featured-link:hover {
+            background-color: #FFA500;
+        }
+        
+        .pagination {
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .pagination .page-link {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-color: #8B4513;
+            color: #fff;
+            transition: all 0.3s;
+        }
+        
+        .pagination .page-link:hover {
+            background-color: rgba(255, 215, 0, 0.2);
+            color: #FFD700;
+        }
+        
+        .pagination .page-item.active .page-link {
+            background-color: #FFD700;
+            border-color: #FFD700;
+            color: #000;
+        }
+        
+        .news-tag {
+            background-color: rgba(255, 215, 0, 0.2);
+            color: #FFD700;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            display: inline-block;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+        }
+        
+        .top-news {
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .top-news h3 {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #8B4513;
+            padding-bottom: 10px;
+        }
+        
+        .top-news-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(139, 69, 19, 0.3);
+        }
+        
+        .top-news-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .top-news-img {
+            width: 70px;
+            height: 70px;
+            overflow: hidden;
+            border-radius: 5px;
+            flex-shrink: 0;
+            margin-right: 15px;
+        }
+        
+        .top-news-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .top-news-content h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .top-news-content h4 a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .top-news-content h4 a:hover {
+            color: #FFD700;
+        }
+        
+        .top-news-date {
+            color: #FFD700;
+            font-size: 0.8rem;
+        }
+        
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .featured-title {
+                font-size: 1.7rem;
+            }
+            
+            .featured-excerpt {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .featured-news {
+                min-height: 300px;
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .featured-news {
+                min-height: 250px;
+                padding: 15px;
+            }
+            
+            .featured-title {
+                font-size: 1.5rem;
+            }
+            
+            .featured-excerpt {
+                font-size: 0.9rem;
+            }
+            
+            .news-image {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới Thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Điểm Đến</a></li>
+                    <li class="nav-item"><a class="nav-link" href="festivals.html">Lễ Hội & Sự Kiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="food.html">Ẩm Thực</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="news.html">Tin Tức</a></li>
+                    <li class="nav-item"><a class="nav-link" href="weather.html">Thời Tiết</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transport.html">Phương Tiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên Hệ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Tin Tức Du Lịch Quảng Nam</h1>
+        </div>
+    </header>
+
+   
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-lg-8">
+                  <div class="featured-news">
+                    <div class="featured-content">
+                        <span class="featured-tag">Nổi Bật</span>
+                        <span class="featured-date">10 Tháng 4, 2025</span>
+                        <h2 class="featured-title">Hội An được vinh danh "Điểm đến di sản hàng đầu châu Á" năm 2025</h2>
+                        <p class="featured-excerpt">Phố cổ Hội An tiếp tục khẳng định vị thế du lịch khi được vinh danh tại giải thưởng du lịch uy tín nhất châu Á. Đây là lần thứ 5 liên tiếp Hội An nhận được danh hiệu này.</p>
+                        <a href="#" class="featured-link">Xem Chi Tiết</a>
+                    </div>
+                </div>
+
+                <!-- News List -->
+                <div class="content-container">
+                    <h2>Tin Tức Mới Nhất</h2>
+                    
+                    <!-- News Item 1 -->
+                    <div class="news-item">
+                        <div class="news-image">
+                            <img src="/images/denlonghoian.jpg" alt="Lễ hội đèn lồng">
+                        </div>
+                        <div class="news-content">
+                            <span class="news-date">08 Tháng 4, 2025</span>
+                            <span class="news-tag">Lễ Hội</span>
+                            <span class="news-tag">Văn Hóa</span>
+                            <h3 class="news-title">Lễ hội đèn lồng Hội An 2025 sẽ diễn ra vào tháng 6</h3>
+                            <p class="news-excerpt">Lễ hội đèn lồng Hội An 2025 dự kiến sẽ được tổ chức vào đầu tháng 6 với quy mô lớn hơn, nhiều hoạt động văn hóa đặc sắc và sự tham gia của nghệ nhân đến từ nhiều quốc gia.</p>
+                            <a href="#" class="news-link">Đọc tiếp →</a>
+                        </div>
+                    </div>
+                    
+                    <!-- News Item 2 -->
+                    <div class="news-item">
+                        <div class="news-image">
+                            <img src="/images/caukinhngoc.jpg" alt="Cầu kính">
+                        </div>
+                        <div class="news-content">
+                            <span class="news-date">05 Tháng 4, 2025</span>
+                            <span class="news-tag">Điểm Đến Mới</span>
+                            <h3 class="news-title">Quảng Nam khánh thành cầu kính đầu tiên tại khu du lịch Cổng Trời Đông Giang</h3>
+                            <p class="news-excerpt">Cây cầu kính dài 150m, nối liền hai đỉnh núi tại khu du lịch Cổng Trời Đông Giang vừa chính thức đi vào hoạt động, hứa hẹn sẽ trở thành điểm check-in mới hấp dẫn du khách.</p>
+                            <a href="#" class="news-link">Đọc tiếp →</a>
+                        </div>
+                    </div>
+                    
+                    <!-- News Item 3 -->
+                    <div class="news-item">
+                        <div class="news-image">
+                            <img src="/images/lehoiamthuc.jpg" alt="Festival Ẩm thực">
+                        </div>
+                        <div class="news-content">
+                            <span class="news-date">01 Tháng 4, 2025</span>
+                            <span class="news-tag">Ẩm Thực</span>
+                            <span class="news-tag">Sự Kiện</span>
+                            <h3 class="news-title">Festival ẩm thực Quảng Nam 2025: Hương vị quê nhà</h3>
+                            <p class="news-excerpt">Festival Ẩm thực Quảng Nam lần thứ 3 sẽ được tổ chức tại phố cổ Hội An với sự tham gia của hơn 100 gian hàng, giới thiệu đặc sản từ khắp các địa phương trong tỉnh.</p>
+                            <a href="#" class="news-link">Đọc tiếp →</a>
+                        </div>
+                    </div>
+                    
+                    <!-- News Item 4 -->
+                    <div class="news-item">
+                        <div class="news-image">
+                            <img src="/images/thanhdiamyson.jpg" alt="Bảo tồn di sản">
+                        </div>
+                        <div class="news-content">
+                            <span class="news-date">28 Tháng 3, 2025</span>
+                            <span class="news-tag">Di Sản</span>
+                            <h3 class="news-title">Quảng Nam đẩy mạnh công tác bảo tồn di sản văn hóa Chăm Pa tại Mỹ Sơn</h3>
+                            <p class="news-excerpt">Dự án bảo tồn và phục dựng các tháp Chăm tại khu di tích Mỹ Sơn đã hoàn thành giai đoạn 2, góp phần quan trọng trong việc gìn giữ giá trị lịch sử của di sản văn hóa thế giới.</p>
+                            <a href="#" class="news-link">Đọc tiếp →</a>
+                        </div>
+                    </div>
+                    
+                    <!-- News Item 5 -->
+                    <div class="news-item">
+                        <div class="news-image">
+                            <img src="/images/quangnamxanh.jpg" alt="Du lịch xanh">
+                        </div>
+                        <div class="news-content">
+                            <span class="news-date">25 Tháng 3, 2025</span>
+                            <span class="news-tag">Du Lịch Xanh</span>
+                            <h3 class="news-title">Quảng Nam phát động chiến dịch "Du lịch xanh - Hành động nhỏ, Ảnh hưởng lớn"</h3>
+                            <p class="news-excerpt">Chiến dịch nhằm nâng cao ý thức bảo vệ môi trường trong hoạt động du lịch, với sự tham gia của các doanh nghiệp lữ hành, cơ sở lưu trú và cộng đồng địa phương.</p>
+                            <a href="#" class="news-link">Đọc tiếp →</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <nav aria-label="Phân trang">
+                        <ul class="pagination">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Trước</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Tiếp</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Search -->
+                <div class="news-categories">
+                    <h3>Tìm Kiếm</h3>
+                    <div class="news-search input-group">
+                        <input type="text" class="form-control" placeholder="Nhập từ khóa...">
+                        <button class="btn btn-primary" type="button">Tìm</button>
+                    </div>
+                </div>
+                
+                <!-- Categories -->
+                <div class="news-categories">
+                    <h3>Chuyên Mục</h3>
+                    <ul>
+                        <li><a href="#" class="active">Tất Cả (25)</a></li>
+                        <li><a href="#">Điểm Đến (8)</a></li>
+                        <li><a href="#">Sự Kiện & Lễ Hội (5)</a></li>
+                        <li><a href="#">Ẩm Thực (4)</a></li>
+                        <li><a href="#">Du Lịch Bền Vững (3)</a></li>
+                        <li><a href="#">Văn Hóa Địa Phương (5)</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Popular -->
+                <div class="news-categories">
+                    <h3>Tin Đọc Nhiều</h3>
+                    <div class="top-news">
+                        <!-- T news 1 -->
+                        <div class="top-news-item">
+                            <div class="top-news-img">
+                                <img src="/images/tin1.jpg" alt="Top news 1">
+                            </div>
+                            <div class="top-news-content">
+                                <h4><a href="#">Top 5 món ăn không thể bỏ qua khi đến Quảng Nam</a></h4>
+                                <span class="top-news-date">02 Tháng 4, 2025</span>
+                            </div>
+                        </div>
+                        
+                        <!-- news  2 -->
+                        <div class="top-news-item">
+                            <div class="top-news-img">
+                                <img src="/images/tin2.jpg" alt="Top news 2">
+                            </div>
+                            <div class="top-news-content">
+                                <h4><a href="#">Hướng dẫn du lịch tiết kiệm tại Hội An mùa cao điểm</a></h4>
+                                <span class="top-news-date">30 Tháng 3, 2025</span>
+                            </div>
+                        </div>
+                        
+                        <!--  newweww 3 -->
+                        <div class="top-news-item">
+                            <div class="top-news-img">
+                                <img src="/images/tin3.jpg" alt="Top news 3">
+                            </div>
+                            <div class="top-news-content">
+                                <h4><a href="#">Khám phá làng nghề truyền thống tại Quảng Nam</a></h4>
+                                <span class="top-news-date">27 Tháng 3, 2025</span>
+                            </div>
+                        </div>
+                        
+                        <!--news  4 -->
+                        <div class="top-news-item">
+                            <div class "top-news-img">
+                                <img src="/images/tin4.jpg" alt="Top news 4">
+                            </div>
+                            <div class="top-news-content">
+                                <h4><a href="#">Bí quyết chụp ảnh đẹp tại phố cổ Hội An</a></h4>
+                                <span class="top-news-date">25 Tháng 3, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tags Cloud -->
+                <div class="news-categories">
+                    <h3>Từ Khóa Phổ Biến</h3>
+                    <div class="d-flex flex-wrap">
+                        <a href="#" class="news-tag m-1">Hội An</a>
+                        <a href="#" class="news-tag m-1">Mỹ Sơn</a>
+                        <a href="#" class="news-tag m-1">Cù Lao Chàm</a>
+                        <a href="#" class="news-tag m-1">Mì Quảng</a>
+                        <a href="#" class="news-tag m-1">Cao Lầu</a>
+                        <a href="#" class="news-tag m-1">Lễ Hội</a>
+                        <a href="#" class="news-tag m-1">Làng Nghề</a>
+                        <a href="#" class="news-tag m-1">Biển</a>
+                        <a href="#" class="news-tag m-1">Đồi Núi</a>
+                        <a href="#" class="news-tag m-1">Cẩm Thanh</a>
+                        <a href="#" class="news-tag m-1">Tam Thanh</a>
+                        <a href="#" class="news-tag m-1">Làng Bích Họa</a>
+                        <a href="#" class="news-tag m-1">Di Sản</a>
+                    </div>
+                </div>
+                
+                <!-- Newsletter -->
+                <div class="news-categories">
+                    <h3>Đăng Ký Nhận Tin</h3>
+                    <p>Nhận thông tin mới nhất về du lịch Quảng Nam qua email:</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Email của bạn">
+                        <button class="btn btn-primary" type="button">Đăng Ký</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: huynn.24ns@vku.udn.vn</p>
+                    <p>Điện thoại: 0812051245</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. Bản Sắc Văn Hóa Hội Tụ .</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Điểm Đến - Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: url('/images/nen2.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: url('/images/nen2.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+        
+        .hero-section {
+            background: url('/images/nen2.jpg') no-repeat center center;
+            background-size: cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        
+        .content-container {
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/api/placeholder/1600/500') no-repeat center center;
+            background-size: cover;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        .page-header p {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 500;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .destination-category {
+            margin-bottom: 40px;
+        }
+        
+        .category-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            border-bottom: 1px solid #8B4513;
+            padding-bottom: 10px;
+        }
+        
+        .destination-card {
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 1px solid #8B4513;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            margin-bottom: 20px;
+        }
+        
+        .destination-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .destination-img {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+        }
+        
+        .destination-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .destination-card:hover .destination-img img {
+            transform: scale(1.1);
+        }
+        
+        .destination-location {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(255, 215, 0, 0.8);
+            color: #000;
+            padding: 5px 10px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .destination-info {
+            padding: 15px;
+        }
+        
+        .destination-info h3 {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .destination-info p {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        
+        .destination-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .destination-rating {
+            color: #FFD700;
+            font-weight: bold;
+        }
+        
+        .destination-link {
+            display: inline-block;
+            background-color: #FF4500;
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .destination-link:hover {
+            background-color: #FF6347;
+            color: #fff;
+        }
+        
+        .destination-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+        }
+        
+        .filter-btn {
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            border: 1px solid #8B4513;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #FFD700;
+            color: #000;
+            border-color: #FFD700;
+        }
+        
+        .map-container {
+            height: 400px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #8B4513;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #FF4500;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+        .search-box {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 2px solid #FFA500;
+    outline: none;
+    font-size: 14px;
+    width: 200px;
+    transition: 0.3s;
+}
+
+.search-box:focus {
+    border-color: #FFD700;
+    background-color: #fff;
+    color: #000;
+}
+
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .destination-img {
+                height: 180px;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới Thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="destinations.html">Điểm Đến</a></li>
+                    <li class="nav-item"><a class="nav-link" href="festivals.html">Lễ Hội & Sự Kiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="food.html">Ẩm Thực</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">Tin Tức</a></li>
+                    <li class="nav-item"><a class="nav-link" href="weather.html">Thời Tiết</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transport.html">Phương Tiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên Hệ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Khám Phá Điểm Đến Tại Quảng Nam</h1>
+            <p>Từ phố cổ Hội An duyên dáng đến thánh địa Mỹ Sơn linh thiêng, từ biển đảo Cù Lao Chàm xanh mát đến những ngọn núi hùng vĩ - Quảng Nam là điểm đến đầy sắc màu chờ bạn khám phá</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Filters -->
+        <div class="destination-filters">
+            <button class="filter-btn active">Tất cả</button>
+            <button class="filter-btn">Di sản</button>
+            <button class="filter-btn">Bãi biển</button>
+            <button class="filter-btn">Núi rừng</button>
+            <button class="filter-btn">Đô thị</button>
+            <button class="filter-btn">Làng nghề</button>
+<input type="text" id="searchInput" placeholder="Tìm kiếm điểm đến..." class="search-box" />
+        </div>
+
+        <!-- Map -->
+        <div class="map-container">
+            <div class="map-placeholder">
+                <p>Bản đồ các điểm du lịch Quảng Nam<br>
+                <small><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d984206.6230426738!2d107.31530090976432!3d15.508236501239566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31420dd4e1353a7b%3A0xe49cabb166747679!2zUXXhuqNuZyBOYW0sIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1747196316616!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></small></p>
+            </div>
+        </div>
+
+        <!-- Nổi bật -->
+        <div class="destination-category">
+            <h2 class="category-title">Điểm đến nổi bật</h2>
+            <div class="row g-4">
+                <!-- Hội An -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/phoco1.jpg" alt="Phố cổ Hội An">
+                            <div class="destination-location">Hội An</div>
+                            <div class="featured-badge">TOP 1</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Phố cổ Hội An</h3>
+                            <p>Phố cổ Hội An là một di sản văn hóa thế giới với kiến trúc cổ kính, những con phố đèn lồng và các ngôi nhà cổ được bảo tồn suốt hàng trăm năm.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★★ <span>(4.9/5)</span>
+                                </div>
+                                <a href="/home2/hoian.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mỹ Sơn -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/myson1.jpg" alt="Thánh địa Mỹ Sơn">
+                            <div class="destination-location">Duy Xuyên</div>
+                            <div class="featured-badge">TOP 2</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Thánh địa Mỹ Sơn</h3>
+                            <p>Khu đền tháp Mỹ Sơn là quần thể đền đài Chăm Pa cổ được UNESCO công nhận là Di sản Văn hóa thế giới, nơi lưu giữ nhiều giá trị văn hóa lịch sử.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★★ <span>(4.7/5)</span>
+                                </div>
+                                <a href="/home2/myson.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cù Lao Chàm -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/culaocham1.jpg" alt="Cù Lao Chàm">
+                            <div class="destination-location">Tân Hiệp</div>
+                            <div class="featured-badge">TOP 3</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Cù Lao Chàm</h3>
+                            <p>Khu dự trữ sinh quyển thế giới với hệ sinh thái biển đa dạng, nước biển trong xanh và bãi cát trắng mịn, là điểm đến lý tưởng cho du lịch sinh thái biển.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★★ <span>(4.8/5)</span>
+                                </div>
+                                <a href="/home2/culaocham.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Di sản văn hóa -->
+        <div class="destination-category">
+            <h2 class="category-title">Di sản văn hóa</h2>
+            <div class="row g-4">
+                <!-- Thánh địa Mỹ Sơn -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/thanhdiamyson1.jpg" alt="Thánh địa Mỹ Sơn">
+                            <div class="destination-location">Duy Xuyên</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Thánh địa Mỹ Sơn</h3>
+                            <p>Quần thể đền đài Chăm Pa cổ với kiến trúc độc đáo được UNESCO công nhận là Di sản Văn hóa thế giới.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★★ <span>(4.7/5)</span>
+                                </div>
+                                <a href="/home2/myson.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Phố cổ Hội An -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/hoian1.jpg" alt="Phố cổ Hội An">
+                            <div class="destination-location">Hội An</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Phố cổ Hội An</h3>
+                            <p>Phố cổ với kiến trúc độc đáo pha trộn các nền văn hóa Việt, Hoa, Nhật và phương Tây.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★★ <span>(4.9/5)</span>
+                                </div>
+                                <a href="/home2/hoian.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Làng gốm Thanh Hà -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/langgomthanhha2.jpg" alt="Làng gốm Thanh Hà">
+                            <div class="destination-location">Hội An</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Làng gốm Thanh Hà</h3>
+                            <p>Làng nghề truyền thống với lịch sử hơn 500 năm, nơi du khách có thể trải nghiệm làm gốm.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★ <span>(4.5/5)</span>
+                                </div>
+                                <a href="/home2/langgomthanhha.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Làng truyền thống Trà Quế -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/traque2.jpg" alt="Làng rau Trà Quế">
+                            <div class="destination-location">Hội An</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Làng rau Trà Quế</h3>
+                            <p>Làng rau thơm nổi tiếng với kỹ thuật canh tác truyền thống và các loại rau thơm ngon, hữu cơ.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★ <span>(4.2/5)</span>
+                                </div>
+                                <a href="/home2/langrautraque.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Biển đảo -->
+        <div class="destination-category">
+            <h2 class="category-title">Biển đảo</h2>
+            <div class="row g-4">
+                <!-- Cù Lao Chàm -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/culaocham2.jpg" alt="Cù Lao Chàm">
+                            <div class="destination-location">Tân Hiệp</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Cù Lao Chàm</h3>
+                            <p>Quần đảo với 8 hòn đảo, nổi tiếng với làn nước trong xanh, bãi biển đẹp và hệ sinh thái phong phú.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★★ <span>(4.8/5)</span>
+                                </div>
+                                <a href="/home2/culaocham.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bãi biển An Bàng -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/anbang2.jpg" alt="Bãi biển An Bàng">
+                            <div class="destination-location">Hội An</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Bãi biển An Bàng</h3>
+                            <p>Một trong những bãi biển đẹp nhất Việt Nam với bờ cát trắng mịn và hàng dừa xanh thơ mộng.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★★ <span>(4.6/5)</span>
+                                </div>
+                                <a href="/home2/anbang.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bãi biển Cửa Đại -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/cuadai1.jpg" alt="Bãi biển Cửa Đại">
+                            <div class="destination-location">Hội An</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Bãi biển Cửa Đại</h3>
+                            <p>Bãi biển nổi tiếng với cát trắng, nước xanh trong và nhiều dịch vụ du lịch chất lượng cao.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★ <span>(4.3/5)</span>
+                                </div>
+                                <a href="/home2/biencuadai.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bãi biển Hà My -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/hamy2.jpg" alt="Bãi biển Hà My">
+                            <div class="destination-location">Điện Bàn</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Bãi biển Hà My</h3>
+                            <p>Bãi biển yên tĩnh và thơ mộng, phù hợp cho những ai muốn tránh xa đám đông và tìm sự riêng tư.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★ <span>(4.4/5)</span>
+                                </div>
+                                <a href="/home2/hamy.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Núi rừng -->
+        <div class="destination-category">
+            <h2 class="category-title">Núi rừng</h2>
+            <div class="row g-4">
+                <!-- Cổng Trời Đông Giang -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/donggiang1.jpg" alt="Cổng Trời Đông Giang">
+                            <div class="destination-location">Đông Giang</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Cổng Trời Đông Giang</h3>
+                            <p>Khu du lịch sinh thái với diện tích hơn 120 ha, sở hữu vẻ đẹp hoang sơ, hùng vĩ của núi rừng đại ngàn.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★★ <span>(4.7/5)</span>
+                                </div>
+                                <a href="/home2/congtroidonggiang.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hồ Phú Ninh -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/phuninh2.jpg" alt="Hồ Phú Ninh">
+                            <div class="destination-location">Tam Kỳ</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Hồ Phú Ninh</h3>
+                            <p>Hồ chứa nước nhân tạo lớn thứ 2 của Việt Nam với diện tích hơn 23.000ha và 30 đảo lớn nhỏ.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★★ <span>(4.6/5)</span>
+                                </div>
+                                <a href="/home2/hophuninh.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Khu bảo tồn Sông Thanh -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/songthanh2.jpg" alt="Khu bảo tồn Sông Thanh">
+                            <div class="destination-location">Nam Giang</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Khu bảo tồn Sông Thanh</h3>
+                            <p>Khu bảo tồn thiên nhiên rộng lớn với hệ sinh thái đa dạng, là nơi sinh sống của nhiều loài động thực vật quý hiếm.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★ <span>(4.3/5)</span>
+                                </div>
+                                <a href="/home2/songthanh.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Thác Grăng -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/thacgrang2.jpg" alt="Thác Grăng">
+                            <div class="destination-location">Nam Trà My</div>
+                        </div>
+                        <div class="destination-info">
+                            <h3>Thác Grăng</h3>
+                            <p>Thác nước hùng vĩ giữa rừng già với khung cảnh hoang sơ, thiên nhiên nguyên bản và không khí trong lành.</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★ <span>(4.2/5)</span>
+                                </div>
+                                <a href="/home2/thacgrang.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+        <div class="destination-category">
+            <h2 class="category-title">Điểm tham quan khác</h2>
+            <div class="row g-4">
+               <div class="col-lg-3 col-md-6">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="/images/rungduabaymau.jpg" alt=" Rừng Dừa Bảy Mẫu">
+                            <div class="destination-location"> Hội An </div>
+                        </div>
+                        <div class="destination-info">
+                            <h3> Rừng Dừa Bảy Mẫu </h3>
+                            <p>Được ví như một “miền Tây giữa lòng phố Hội”, rừng dừa Bảy Mẫu Hội An với quang cảnh sông nước êm đềm xen giữa rừng dừa nước xanh ngần bát ngát .</p>
+                            <div class="destination-meta">
+                                <div class="destination-rating">
+                                    ★★★★ <span>(4.2/5)</span>
+                                </div>
+                                <a href="/home2/rungduabaymau.html" class="destination-link">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          <footer class="text-white text-center" >
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: info@goquangnam.vn</p>
+                    <p>Điện thoại: 0123 456 789</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

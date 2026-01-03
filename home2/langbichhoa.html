@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        .content-container {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px auto;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #343a40;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #495057;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        
+        .lang-bich-hoa-gallery {
+            margin: 50px 0;
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .lang-bich-hoa-gallery::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(145deg, rgba(255,215,0,0.1) 0%, rgba(255,140,0,0.05) 100%);
+            z-index: -1;
+            border-radius: 15px;
+        }
+        
+        .lang-bich-hoa-gallery h2 {
+            margin-bottom: 35px;
+            color: #e65c00;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            padding-bottom: 15px;
+        }
+        
+        .lang-bich-hoa-gallery h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #e65c00, transparent);
+        }
+        
+        .gallery-row {
+            margin-bottom: 30px;
+        }
+        
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            height: 100%;
+            transition: all 0.4s ease-in-out;
+            position: relative;
+            background-color: #fff;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(230, 92, 0, 0.2);
+        }
+        
+        .gallery-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.08);
+        }
+            
+        
+        .gallery-content {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .gallery-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #e65c00;
+            transition: color 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-title {
+            color: #ff8c00;
+        }
+        
+        .gallery-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #ff8c00;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(255, 140, 0, 0.3);
+        }
+        
+        .gallery-desc {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .gallery-details {
+            background-color: rgba(255, 245, 235, 0.7);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #e65c00;
+            margin-top: 10px;
+        }
+        
+        .gallery-details p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .gallery-details strong {
+            color: #e65c00;
+            font-weight: 600;
+        }
+        
+    
+        .gallery-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .feature-icon {
+            width: 28px;
+            height: 28px;
+            background-color: rgba(230, 92, 0, 0.1);
+            color: #e65c00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-row > div {
+                margin-bottom: 30px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="../home/index.html">Trang Chủ</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/about.html">Giới Thiệu</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/destinations.html">Điểm Đến</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/festivals.html">Lễ Hội & Sự Kiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/food.html">Ẩm Thực</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/news.html">Tin Tức</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/weather.html">Thời Tiết</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/transport.html">Phương Tiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/contact.html">Liên Hệ</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content-container">
+            <h2 id="about">Giới Thiệu</h2>
+            <p>Làng bích họa Tam Thanh là địa điểm du lịch Đà Nẵng – Hội An ấn tượng với những bức tường sống động được phác họa bởi đôi bàn tay tài hoa của các nghệ sĩ Việt Nam và Hàn Quốc. Nhờ những bức tranh đầy màu sắc, làng bích họa đã tạo nên một làn sóng mới có một không hai và thu hút rất nhiều du khách đến tham quan.     </p>
+        </div>
+        
+        
+        <div class="lang-bich-hoa-gallery">
+            <h2>Làng Bích Họa Tam Thanh - “Bảo Tàng Tranh” Rực Rỡ, Sống Động</h2>
+            <div class="row gallery-row">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/langbichhoa1.jpg" alt=" Làng Bích Họa Tam Thanh" class="gallery-image">
+                        
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Nổi Tiếng </span>
+                            <h3 class="gallery-title">"Xứ Cổ Tích Lung Linh Diệu Kì"</h3>
+                            <div class="gallery-feature">   
+                                <div class="feature-icon">
+                                </div>
+                                <span> Địa Điểm Lý Tưởng </span>
+                            </div>
+                            <p class="gallery-desc">Không chỉ mang đến cho bạn background cực xịn để chụp hình sống ảo, các bức tranh rực rỡ, đầy màu sắc ở làng bích họa Tam Thanh còn là “bảo bối” giúp bạn trở về với những ký ức tuổi thơ tươi đẹp, hòa mình vào không gian yên bình của miền biển xứ Quảng.</p>
+                            <div class="gallery-details">
+                                <p><strong>Địa Chỉ:</strong>: Nằm ở thôn Hòa Trung, xã Tam Thanh, cách TP. Tam Kỳ, tỉnh Quảng Nam khoảng 7km</p>
+                                <p><strong>Giá Vé:</strong> Miễn phí vào tham quan </p>
+                                <p><strong>Điểm nổi bật:</strong>Làng bích họa này được “biến hóa” trở nên vô cùng độc đáo, đẹp mắt từ dự án giao lưu mỹ thuật cộng đồng giữa Hàn Quốc và Việt Nam. Qua bàn tay tài năng của các họa sĩ, 100 ngôi nhà trong làng được trang trí rực rỡ màu sắc bởi những hình vẽ, họa tiết đẹp ngây ngất lòng người.</p>
+                                <p><strong>Gợi ý:</strong> Du khách có thể thuê xe tại địa phương để đi dạo quanh các con đường để check-in ngôi làng.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/langbichhoa2.jpg" alt="Làng Bích Họa Tam Thanh" class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge">Biểu tượng</span>
+                            <h3 class="gallery-title"> “Khám Phá Nét Đẹp Làng Chài” – Hòa Mình Vào Đời Sống Văn Hóa Tam Thanh </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                 
+                                </div>
+                                <span> Vẻ Đẹp Lao Động </span>
+                            </div>
+                            <p class="gallery-desc">Làng Bích Họa Tam Thanh không chỉ có tranh mà còn là làng chài truyền thống mộc mạc. Hãy thức dậy sớm, dạo quanh làng để hòa mình vào cuộc sống thường nhật của ngư dân, ghé thăm nhà thờ Tổ nghề, đình làng, giếng cổ… Đừng quên trò chuyện với người dân địa phương để cảm nhận rõ hơn văn hóa và nếp sống làng chài nơi đây.</p>
+                            <div class="gallery-details">
+                                <p><strong>Hoạt Độngg :</strong> Vào mỗi buổi sáng sớm , bà con ngư dân thuyền ra thúng vào trao đổi mua bán rất tấp nập. </p>
+                                <p><strong> Đặc Trưng :</strong> Với làng chài vùng biển Tam Thanh thì không thể không nhắc tới hải sản tươi sống đủ các loại như gỏi cá trích Tam Thanh trứ danh, mực nướng thơm lừng, tôm hấp ngọt thịt, cá nướng đậm đà hay lẩu hải sản nóng hổi. Bạn có thể tìm đến các nhà hàng ven biển, quán ăn địa phương hoặc chợ hải sản Tam Thanh để thưởng thức trọn vẹn hương vị biển cả đặc trưng nơi đây.   </p>
+                                <p><strong>Ý Nghĩa:</strong> Đóng vai trò quan trọng việc lưu giữ và phát triển của làng nghề ven biển , phát triển kinh tế .</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/langbichhoa3.jpg" alt=" Làng Bích Họa Tam Thanh " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge">Đặc sắc</span>
+                            <h3 class="gallery-title"> Làng Bích Họa Tam Thanh  </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                </div>
+                                <span> Con Đường Thuyền Thúng   </span>
+                            </div>
+                            <p class="gallery-desc">“Con đường thuyền thúng” là điểm nhấn “đắt giá” có “1-0-2” của Làng Bích Họa. Hàng trăm chiếc thuyền thúng cũ được biến hóa thành tác phẩm nghệ thuật sắp đặt độc đáo, rực rỡ sắc màu. Mỗi chiếc thuyền là một bức tranh bích họa mini tái hiện sinh hoạt làng chài, phong cảnh biển cả.</p>
+                            <div class="gallery-details">
+                            <p><strong>Nguồn Gốc :</strong>Ý tưởng được các tác giả thể hiện trên những chiếc thuyền thúng với nội dung về đời sống sinh hoạt, vẻ đẹp làng biển, tình yêu và những ước vọng… Mỗi nghệ sĩ lại có cách thức biểu đạt khác nhau thông qua hình ảnh và cá tính riêng của mỗi người. Tuy nhiên, có thể nói biển và con người làng biển vẫn là cảm hứng để tạo nên những tác phẩm ấn tượng, gần gũi với công chúng được phác họa lên ngay những chiếc thuyền thúng.</p>
+                                <p><strong>Lưu ý:</strong> <li>Do thời tiết ở làng bích họa Tam Thanh khá nóng nên thời điểm lý tưởng nhất để bạn tham quan địa điểm này là sáng sớm trước 8h và sau 5h chiều, đó cũng là thời điểm thích hợp để bạn có được những ảnh check-in đẹp nhất ở đây.</li> 
+                                <li>Nên sử dụng xe máy để di chuyển dọc từ đầu đến cuối làng, tham quan được hết các bức tranh (do các bức tranh trên tường không tập trung ở một khu vực).</li>
+                                <li>Không được xả rác bừa bãi tại làng. Làng bích họa được triển khai thực hiện ngoài mục đích phát triển du lịch còn mang thông điệp bảo vệ môi trường nên cần chú ý trong việc xả rác.</li>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: info@goquangnam.vn</p>
+                    <p>Điện thoại: 0123 456 789</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        .content-container {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px auto;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #343a40;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #495057;
+            line-height: 1.6;
+            text-align: justify;
+        }
+  
+        .song-thanh-gallery {
+            margin: 50px 0;
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .song-thanh-gallery::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(145deg, rgba(255,215,0,0.1) 0%, rgba(255,140,0,0.05) 100%);
+            z-index: -1;
+            border-radius: 15px;
+        }
+        
+        .song-thanh-gallery h2 {
+            margin-bottom: 35px;
+            color: #e65c00;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            padding-bottom: 15px;
+        }
+        
+        .song-thanh-gallery h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #e65c00, transparent);
+        }
+        
+        .gallery-row {
+            margin-bottom: 30px;
+        }
+        
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            height: 100%;
+            transition: all 0.4s ease-in-out;
+            position: relative;
+            background-color: #fff;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(230, 92, 0, 0.2);
+        }
+        
+        .gallery-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.08);
+        }
+        
+        .gallery-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 50%);
+            opacity: 0.7;
+            transition: opacity 0.4s;
+        }
+        
+        .gallery-item:hover .gallery-image-overlay {
+            opacity: 0.5;
+        }
+        
+        .gallery-content {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .gallery-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #e65c00;
+            transition: color 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-title {
+            color: #ff8c00;
+        }
+        
+        .gallery-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #ff8c00;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(255, 140, 0, 0.3);
+        }
+        
+        .gallery-desc {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .gallery-details {
+            background-color: rgba(255, 245, 235, 0.7);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #e65c00;
+            margin-top: 10px;
+        }
+        
+        .gallery-details p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .gallery-details strong {
+            color: #e65c00;
+            font-weight: 600;
+        }
+        
+    
+        .gallery-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .feature-icon {
+            width: 28px;
+            height: 28px;
+            background-color: rgba(230, 92, 0, 0.1);
+            color: #e65c00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-row > div {
+                margin-bottom: 30px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="../home/index.html">Trang Chủ</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/about.html">Giới Thiệu</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/destinations.html">Điểm Đến</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/festivals.html">Lễ Hội & Sự Kiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/food.html">Ẩm Thực</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/news.html">Tin Tức</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/weather.html">Thời Tiết</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/transport.html">Phương Tiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/contact.html">Liên Hệ</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content-container">
+            <h2 id="about">Giới Thiệu</h2>
+            <p>  Tỉnh Quảng Nam được biết đến với những cảnh quan thiên nhiên tươi đẹp, con người đôn hậu và phố cổ Hội An đầy mộng mơ. Nếu muốn trải nghiệm các hoạt động thú vị khác ở địa phương này, bạn có thể lựa chọn hình thức du lịch sinh thái tại vườn quốc gia Sông Thanh. Khi đến đây, du khách sẽ ngỡ ngàng bởi hệ động thực vật đa dạng và bầu không khí trong lành, thoáng đãng nơi núi rừng.   </p>
+        </div>
+    
+        <div class=" an-bang-gallery">
+            <h2> Vườn Quốc Gia Sông Thanh - Điểm Du Lịch Sinh Thái Ở Quảng Nam  </h2>
+            <div class="row gallery-row">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/songthanh1.jpg" alt=" Biển An Bàng  " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Vườn Quốc Gia Sông Thanh  </span>
+                            <h3 class="gallery-title">  Giới Thiệu Chung Về Vườn Quốc Gia Sông Thanh </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                </div>
+                                <span> Bảo Tồn </span>
+                            </div>
+                            <p class="gallery-desc">Vườn quốc gia Sông Thanh (tỉnh Quảng Nam) có những giá trị bảo tồn cấp quốc gia và toàn cầu với hệ thực vật vô cùng phong phú và đa dạng khi có hơn 899 loài thực vật bậc cao, trong đó có 101 loài trong Sách đỏ.</p>
+                              <div class="gallery-details"></div>
+                            <p><strong></strong>Tháng 8/2021, Chính phủ ban hành quyết định thành lập Vườn quốc gia Sông Thanh, sau đề nghị của Quảng Nam về việc chuyển hạng Khu bảo tồn thiên nhiên Sông Thanh thành vườn quốc gia. Vườn quốc gia này nằm tiếp giáp với các khu bảo tồn thiên nhiên Ngọc Linh (Kon Tum) và Ngọc Linh - Nam Trà My (Quảng Nam), Vườn quốc gia Sông Thanh có khả năng liên kết để tạo thành vùng rừng tập trung rộng lớn trên dãy Trường Sơn và xuyên biên giới quốc tế.</p>
+                            <li>Vườn quốc gia bao gồm 2 khu chức năng chính, đó là:
+
+Khu bảo vệ nghiêm ngặt có chức năng bảo vệ nguyên vẹn các tài nguyên sinh học và cảnh quan tự nhiên của hệ sinh thái. Đây cũng là nơi diễn ra các hoạt động nghiên cứu khoa học và hỗ trợ dịch vụ du lịch sinh thái.
+Khu phục hồi sinh thái có nhiệm vụ phục hồi đa dạng sinh học và các giá trị khác của khu rừng. Ngoài ra, hoạt động thực nghiệm, nghiên cứu lâm sinh, địa chất và thủy văn cũng được thực hiện tại đây. Du khách có thể đến đây khám phá hệ sinh thái rừng phong phú và tham gia các trải nghiệm du lịch khác.</li>
+<li>Vườn quốc gia Sông Thanh được thành lập không chỉ có ý nghĩa bảo tồn, mà còn tác động tích cực đến sự phát triển kinh tế - xã hội của địa phương, thúc đẩy các hoạt động bảo tồn hệ sinh thái rừng nhiệt đới, các loài động vật quý hiếm, khu rừng Trường Sơn. Không những thế, Vườn quốc gia Sông Thanh còn góp phần phát huy thiết thực việc khai thác các giá trị cảnh quan thiên nhiên với tiềm năng về du lịch khác như Đường Hồ Chí Minh lịch sử, các di tích nền văn hóa Sa Huỳnh, các giá trị văn hóa vật thể và phi vật thể của cộng đồng dân tộc thiểu số vùng Tây Quảng Nam, nhằm cải thiện sinh kế địa phương thông qua các hoạt động sử dụng và phát triển bền vững tài nguyên.</li></p>
+                            <div class="gallery-details">
+                              
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/songthanh2.jpg" alt=" Khu Bảo Tồn Sông Thanh " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Trải Nghiệm  </span>
+                            <h3 class="gallery-title">   Những trải nghiệm thú vị tại vườn quốc gia Sông Thanh </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                 
+                                </div>
+                                <span> Hoạt Động</span>
+                            </div>
+                            <p class="gallery-desc"> Tuy mới bắt đầu phát triển các hoạt động du lịch sinh thái trong 2 năm trở lại đây, vườn quốc gia này đã thu hút được sự chú ý của đông đảo “tín đồ du lịch”.</p>
+                            <div class="gallery-details">
+                               <p><strong> Các Trải Nghiệm Hấp Dẫn :</strong>
+                            <li> Khám phá hệ động thực vật đa dạng </li>
+                            <li> Tìm hiểu văn hóa địa phương</li>
+                            <li>Các hoạt động du lịch sinh thái hấp dẫn</li>                
+                            <li>Tham gia các tour du lịch trải nghiệm như tour từ Khe Ru đến tháp Ba Tầng</li>  
+                          
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/songthanh3.jpg" alt=" Ẩm Thực  " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Kinh Nghiệm  </span>
+                            <h3 class="gallery-title">  Kinh Nghiệm Tham Quan Vườn Quốc Gia Sông Thanh </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                  
+                                </div>
+                                <span> Kinh Nghiệm </span>
+                            </div>
+                            <p class="gallery-desc">Sở hữu hệ động thực vật phong phú, vườn quốc gia có nhiều tiềm năng phát triển du lịch sinh thái và góp phần nâng cao ý thức bảo vệ rừng, bảo tồn đa dạng sinh học của người dân. Khi đến đây, chắc chắn bạn sẽ có nhiều trải nghiệm thú vị bên bạn bè, người thân và có cơ hội được tận hưởng bầu không khí trong lành nơi rừng xanh</p>
+                            <div class="gallery-details">
+                                <p><strong>Thời Điểm Du Lịch Lý Tưởng : </strong> <LI>Đặc điểm khí hậu ở tỉnh Quảng Nam được chia làm 2 mùa rõ rệt, với mùa mưa (từ tháng 10 đến tháng 12) và mùa khô (từ tháng 2 đến tháng 8). Các tháng còn lại (tháng 1 và tháng 9) là khoảng thời gian chuyển tiếp giữa 2 mùa với đặc điểm thời tiết thay đổi thất thường và các cơn mưa đến bất chợt. Do mưa bão và lũ quét thường xuyên xảy ra nên bạn không nên đi du lịch vườn quốc gia Sông Thanh vào mùa mưa. Để tránh điều kiện thời tiết ảnh hưởng đến lịch trình khám phá, bạn nên đến đây vào mùa khô và tận hưởng khung cảnh thiên nhiên tươi đẹp.</LI></p>
+                                <li>Ngoài ra, khoảng thời gian từ tháng 2 đến tháng 8 cũng là lúc diễn ra nhiều lễ hội văn hóa đặc sắc của tỉnh Quảng Nam. Sau khi khám phá hết những điều thú vị tại vườn quốc gia, bạn có thể sắp xếp thời gian tham gia các hoạt động văn hóa hấp dẫn này. Trong đó, có các lễ hội nổi bật mà bạn có thể lưu lại như lễ hội Bà Chiêm Sơn (10-12 tháng Giêng Âm lịch), lễ hội bà Thu Bồn (12 tháng 2 Âm lịch), lễ hội Nguyên Tiêu (Rằm tháng Giêng),…</li>
+                                <P><STRONG> Địa Điểm Lưu Trú : </STRONG> <li>Anio Boutique Hotel: Khách sạn này có vị trí lý tưởng ở ngay sát bãi biển An Bàng và thu hút bởi phong cách thiết kế tinh tế, tỉ mỉ. Sở hữu 50 phòng nghỉ hiện đại, nơi đây đem đến trải nghiệm nghỉ dưỡng thoải mái nhất cho du khách.</li></P>
+                                <li>
+Royal Riverside Hội An: Phong cách thiết kế của khách sạn này là sự kết hợp giữa nét sang trọng của kiến trúc phương Tây và sự mộng mơ của phố cổ Hội An. Với đầy đủ các tiện ích nghỉ dưỡng hiện đại, nơi đây đem đến không gian thư giãn thoải mái và vô cùng tiện nghi.</li>
+<li>Odyssey Hotel: Hệ thống phòng nghỉ rộng lớn ở đây sẽ đem đến cho bạn không gian nghỉ dưỡng thoáng đãng và thoải mái nhất. Hệ thống trang thiết bị hiện đại được lắp đặt trong phòng sẽ đem đến đầy đủ tiện nghi cho du khách trong suốt thời gian lưu trú tại khách sạn.</li>
+                              
+
+                               
+
+                </p>
+                       
+                       </p>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: info@goquangnam.vn</p>
+                    <p>Điện thoại: 0123 456 789</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

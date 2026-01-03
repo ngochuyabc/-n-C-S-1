@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Hệ - Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+         body { 
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: url('/images/nen9.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: url('/images/nen9.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+        
+        .hero-section {
+            background: url('/images/nen9.jpg') no-repeat center center;
+            background-size: cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        /*  liên hệ */
+        .contact-header {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/api/placeholder/1600/600') no-repeat center center;
+            background-size: cover;
+            margin-bottom: 40px;
+        }
+        
+        .contact-header h1 {
+            font-size: 3rem;
+            color: #FFC107;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+        
+        .contact-header p {
+            font-size: 1.25rem;
+            color: #fff;
+            max-width: 700px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+        }
+        
+        .contact-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 4px solid #FFC107;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-card h3 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding-bottom: 10px;
+        }
+        
+        .contact-info {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #FFC107;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            color: #000;
+            font-size: 24px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-details h4 {
+            font-size: 1.2rem;
+            color: #FFC107;
+            margin-bottom: 5px;
+        }
+        
+        .contact-details p {
+            font-size: 1rem;
+            color: #333;
+            margin: 0;
+        }
+        
+        .contact-form .form-label {
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .contact-form .form-control {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            color: #333;
+            padding: 12px 15px;
+            border-radius: 6px;
+        }
+        
+        .contact-form .form-control:focus {
+            background-color: #fff;
+            border-color: #FFC107;
+            box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+        }
+        
+        .contact-form .btn-contact {
+            background-color: #FFC107;
+            color: #000;
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 6px;
+            border: none;
+            transition: all 0.3s;
+        }
+        
+        .contact-form .btn-contact:hover {
+            background-color: #e0a800;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .map-container {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq-section {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 40px;
+            border-left: 4px solid #FFC107;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq-section h3 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding-bottom: 10px;
+        }
+        
+        .accordion-item {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            margin-bottom: 15px;
+        }
+        
+        .accordion-button {
+            background-color: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+            box-shadow: none;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: #333;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: rgba(255, 193, 7, 0.5);
+        }
+        
+        .accordion-body {
+            color: #333;
+            background-color: #fff;
+        }
+        
+        .contact-cta {
+    text-align: center;
+    padding: 40px 0;
+    background: #c56103;
+    color: #333; 
+    margin: 40px 0;
+    border-radius: 10px;
+}
+
+        .contact-cta h3 {
+            color: #FFC107;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .contact-cta p {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn-cta {
+            background-color: #FFC107;
+            color: #000;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .btn-cta:hover {
+            background-color: #fff;
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .social-links {
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: #f1f1f1;
+            border-radius: 50%;
+            color: #FFC107;
+            margin: 0 5px;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: #FFC107;
+            color: #000;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 992px) {
+            .contact-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .map-container {
+                margin-top: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .contact-header {
+                padding: 60px 0;
+            }
+            
+            .contact-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .contact-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .contact-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-header p {
+                font-size: 1rem;
+            }
+            
+            .contact-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- công cụ  -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            <div class="text-white ms-3" id="clock-container">
+                <strong>🕒</strong> <span id="clock">--:--:--</span><br>
+                <strong>📅</strong> <span id="date">--/--/----</span>
+            </div>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới Thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Điểm Đến</a></li>
+                    <li class="nav-item"><a class="nav-link" href="festivals.html">Lễ Hội & Sự Kiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="food.html">Ẩm Thực</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">Tin Tức</a></li>
+                    <li class="nav-item"><a class="nav-link" href="weather.html">Thời Tiết</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transport.html">Phương Tiện</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Liên Hệ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!--Liên Hệ -->
+    <div class="contact-header">
+        <div class="container">
+            <h1>Liên Hệ Với Chúng Tôi</h1>
+            <p>Hãy để chúng tôi giúp bạn có chuyến du lịch tuyệt vời nhất tại Quảng Nam - vùng đất di sản và truyền thống.</p>
+        </div>
+    </div>
+
+    <!-- Phần Nội Dung lh -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="contact-card">
+                    <h3>Thông Tin Liên Hệ</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Địa Chỉ</h4>
+                                <p>Thăng Bình , Quảng NamNam</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Điện Thoại</h4>
+                                <p>+84 812061245</p>
+                                <p>+84 812051245 (Hotline)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <p>huynn.24ns@vku.udn.vn</p>
+                                <p>support@goquangnam.vn</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Giờ Làm Việc</h4>
+                                <p>Thứ Hai - Thứ Bảy: 08:00 - 18:00</p>
+                                <p>Chủ Nhật: 09:00 - 17:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <h4 class="mb-3" style="color: #333;">Kết Nối Với Chúng Tôi</h4>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-5">
+                <div class="contact-card">
+                    <h3>Gửi Tin Nhắn</h3>
+                    <form class="contact-form">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Họ và Tên</label>
+                            <input type="text" class="form-control" id="name" placeholder="Nhập họ và tên của bạn">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="Nhập địa chỉ email của bạn">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Số Điện Thoại</label>
+                            <input type="tel" class="form-control" id="phone" placeholder="Nhập số điện thoại của bạn">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Chủ Đề</label>
+                            <select class="form-control" id="subject">
+                                <option value="">-- Chọn chủ đề --</option>
+                                <option value="tour">Đặt Tour</option>
+                                <option value="info">Thông Tin Du Lịch</option>
+                                <option value="complaint">Phản Hồi Dịch Vụ</option>
+                                <option value="partnership">Hợp Tác Kinh Doanh</option>
+                                <option value="other">Khác</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Nội Dung</label>
+                            <textarea class="form-control" id="message" rows="5" placeholder="Nhập nội dung tin nhắn của bạn"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-contact">Gửi Tin Nhắn</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- map -->
+       <div class="row mt-4">
+    <div class="col-12">
+        <div class="map-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d245812.57476520594!2d108.20182697397497!3d15.707623471349304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3169e1b9fd2c2f8d%3A0x5271d0bbf8058003!2zVGjEg25nIELDrG5oLCBRdeG6o25nIE5hbSwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1747202180401!5m2!1svi!2s" 
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</div>
+
+        
+       
+        <div class="contact-cta">
+            <h3>Khám Phá Quảng Nam Ngay Hôm Nay!</h3>
+            <p>Đừng bỏ lỡ cơ hội khám phá vùng đất di sản văn hóa thế giới, với những bãi biển hoang sơ, ẩm thực đặc sắc và con người thân thiện.</p>
+            <a href="destinations.html" class="btn btn-cta">Khám Phá Ngay</a>
+        </div>
+        
+        <!--  FAQ -->
+        <div class="faq-section">
+            <h3>Câu Hỏi Thường Gặp</h3>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq1">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true">
+                            Thời điểm nào là lý tưởng nhất để du lịch Quảng Nam?
+                        </button>
+                    </h2>
+                    <div id="collapse1" class="accordion-collapse collapse show" aria-labelledby="faq1" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Thời điểm lý tưởng để du lịch Quảng Nam là từ tháng 2 đến tháng 4 và từ tháng 7 đến tháng 9. Đây là thời điểm thời tiết khá dễ chịu, ít mưa và nhiệt độ không quá cao. Tránh du lịch vào mùa mưa bão (tháng 10 đến tháng 12) để có trải nghiệm tốt nhất.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq2">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                            Làm sao để di chuyển giữa các điểm du lịch trong Quảng Nam?
+                        </button>
+                    </h2>
+                    <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="faq2" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Có nhiều phương tiện để di chuyển trong Quảng Nam như taxi, xe máy thuê, xe buýt và tour trọn gói. Thuê xe máy là phương tiện phổ biến và tiện lợi nhất để khám phá các điểm du lịch. Ngoài ra, bạn cũng có thể đặt dịch vụ xe đưa đón riêng thông qua chúng tôi để có trải nghiệm thoải mái nhất.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq3">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                            Làm thế nào để đặt tour du lịch Quảng Nam trọn gói?
+                        </button>
+                    </h2>
+                    <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="faq3" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Bạn có thể đặt tour trọn gói thông qua website của chúng tôi tại mục "Đặt Tour", hoặc liên hệ trực tiếp với chúng tôi qua số điện thoại, email hoặc điền vào form liên hệ. Chúng tôi sẽ tư vấn và thiết kế tour phù hợp với nhu cầu, thời gian và ngân sách của bạn.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq4">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                            Có cần visa để du lịch đến Quảng Nam không?
+                        </button>
+                    </h2>
+                    <div id="collapse4" class="accordion-collapse collapse" aria-labelledby="faq4" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Quảng Nam nằm ở Việt Nam, nên bạn sẽ cần visa Việt Nam để đến đây (trừ khi quốc gia của bạn được miễn visa). Khách du lịch từ nhiều quốc gia có thể được miễn visa cho thời gian lưu trú ngắn. Vui lòng kiểm tra quy định visa Việt Nam mới nhất trước khi lên kế hoạch chuyến đi.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq5">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5">
+                            Có điểm du lịch nào phù hợp cho gia đình có trẻ nhỏ ở Quảng Nam không?
+                        </button>
+                    </h2>
+                    <div id="collapse5" class="accordion-collapse collapse" aria-labelledby="faq5" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Có nhiều điểm du lịch phù hợp cho gia đình có trẻ nhỏ ở Quảng Nam như: Công viên nước Vinpearl Land Nam Hội An, Làng rau Trà Quế, Bãi biển An Bàng, Công viên Ấn tượng Hội An. Ngoài ra, các tour tham quan làng nghề truyền thống cũng là trải nghiệm thú vị và giáo dục cho trẻ em.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ </h5>
+                    <p>Email: huynn@vku.udn.vn</p>
+                    <p>Điện thoại : 0812051245</p>
+                </div>
+               <div class="col-md-4">
+                          <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+              
+            </div>
+            <div class="row mt-3">
+                <div class="col-12 text-center">
+                    <p class="mb-0">© 2025 Go QuangNam. Bản Sắc Văn Hóa Hội Tụ.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+   
+</body>
+</html>

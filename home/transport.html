@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phương Tiện - Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    
+    <style>
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: url('/images/nen8.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+        
+        .hero-section {
+            background: url('/images/nen8.jpg') no-repeat center center;
+            background-size: cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        
+        .content-container {
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/api/placeholder/1600/900') no-repeat center center;
+            background-size: cover;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        .hero-section p {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 500;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .card {
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 1px solid #8B4513;
+            transition: transform 0.3s;
+            height: 100%;
+            margin-bottom: 20px;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-title {
+            color: #FFD700;
+            font-weight: bold;
+        }
+        
+        .card-text {
+            color: #fff;
+        }
+        
+       
+        .transport-table {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        .transport-table th {
+            background-color: rgba(255, 215, 0, 0.2);
+            color: #FFD700;
+            font-weight: bold;
+            padding: 12px;
+        }
+        
+        .transport-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .transport-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Style cho tips */
+        .tips-box {
+            background-color: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid #FFD700;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .tips-box h4 {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+        
+        .tips-box ul {
+            padding-left: 20px;
+        }
+        
+        .tips-box li {
+            margin-bottom: 8px;
+        }
+        
+        /* Accordion styles */
+        .accordion-item {
+            background-color: rgba(157, 159, 169, 0.6);
+            border: 1px solid #8B4513;
+            margin-bottom: 10px;
+        }
+        
+        .accordion-button {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #FFD700;
+            font-weight: bold;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(255, 215, 0, 0.2);
+            color: #FFD700;
+        }
+        
+        .accordion-body {
+            background-color: rgba(0, 0, 0, 0.6);
+            color: #fff;
+        }
+        
+        /* Đánh dấu trang phương tiện trong menu */
+        .navbar-nav .nav-link.active {
+            color: #FFD700;
+            border-bottom: 2px solid #FFD700;
+        }
+        
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+        
+      
+      h2 {
+        color: #2c3e50;
+      }
+      .map-container {
+        max-width: 100%;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-section p {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-section p {
+                font-size: 1rem;
+            }
+            
+            .transport-table th, 
+            .transport-table td {
+                padding: 8px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới Thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Điểm Đến</a></li>
+                    <li class="nav-item"><a class="nav-link" href="festivals.html">Lễ Hội & Sự Kiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="food.html">Ẩm Thực</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">Tin Tức</a></li>
+                    <li class="nav-item"><a class="nav-link" href="weather.html">Thời Tiết</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="vehicle.html">Phương Tiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên Hệ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div>
+            <h1>Phương Tiện Di Chuyển</h1>
+            <p>Thông tin hữu ích về các cách di chuyển đến và trong Quảng Nam</p>
+        </div>
+    </section>
+
+    <!-- Nội dung chính -->
+    <div class="container">
+        <!-- Giới thiệu -->
+        <div class="content-container">
+            <h2 class="text-center">Di Chuyển Đến Quảng Nam</h2>
+            <p>Quảng Nam có vị trí thuận lợi nằm giữa Đà Nẵng và Quảng Ngãi, cách Hà Nội khoảng 850km và Thành phố Hồ Chí Minh khoảng 860km. Dưới đây là các phương tiện để bạn có thể đến Quảng Nam một cách thuận tiện nhất.</p>
+        </div>
+
+        <!-- Các phương tiện đến Quảng Nam -->
+        <div class="content-container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <img src="/images/sanbay1.jpg" class="card-img-top" alt="Máy bay">
+                        <div class="card-body">
+                            <h5 class="card-title">Bằng Máy Bay</h5>
+                            <p class="card-text">
+                                Cách thuận tiện nhất để đến Quảng Nam là bay đến Sân bay Quốc tế Đà Nẵng hoặc sân bay Chu Lai , sau đó di chuyển khoảng 30-45 phút về các điểm du lịch ở Quảng Nam như Hội An. Sân bay Đà Nẵng có nhiều chuyến bay từ Hà Nội, TP.HCM và các thành phố lớn khác với các hãng:
+                                <ul>
+                                    <p> - Vietnam Airlines</p>
+                                    <p> - VietJet Air</p>
+                                    <p> - Bamboo Airways</p>
+                                    <p> - Pacific Airlines</p>
+                                </ul>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <img src="/images/ga1.jpg" class="card-img-top" alt="Tàu hỏa">
+                        <div class="card-body">
+                            <h5 class="card-title">Bằng Tàu Hỏa</h5>
+                            <p class="card-text">
+                                Tuyến tàu hỏa Bắc-Nam đi qua Quảng Nam với các ga chính:
+                                <ul>
+                                   <p> - Ga Tam Kỳ: Nằm tại trung tâm thành phố Tam Kỳ</p>
+                                   <p> - Ga Trà Kiệu (Quế Sơn)</p>
+                                   <p> - Ga Núi Thành</p>
+                                   <p> Từ Hà Nội hoặc TP.HCM có nhiều chuyến tàu đến Quảng Nam mỗi ngày, thời gian di chuyển khoảng 15-18 giờ từ Hà Nội và 14-16 giờ từ TP.HCM.    </p>
+                                </ul>
+                               
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <img src="/images/xekhach1.jpg" class="card-img-top" alt="Xe khách">
+                        <div class="card-body">
+                            <h5 class="card-title">Bằng Xe Khách</h5>
+                            <p class="card-text">
+                                Quảng Nam có hệ thống xe khách phong phú nối liền với các tỉnh thành trong cả nước:
+                                <ul>
+                                    <p> - Các nhà xe lớn như Phương Trang, The Sinh Tourist, Hoàng Long,...</p>
+                                    <p> - Tuyến Quảng Nam - Đà Nẵng: xuất phát từ bến xe trung tâm, thời gian khoảng 45 phút - 1 giờ</p>
+                                    <p> - Tuyến Quảng Nam - TP.HCM: thời gian khoảng 14-16 giờ</p>
+                                    <p> - Tuyến Quảng Nam - Hà Nội: thời gian khoảng 18-20 giờ</p>
+                                </ul>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <img src="/images/xecanhan1.jpg" class="card-img-top" alt="Xe cá nhân">
+                        <div class="card-body">
+                            <h5 class="card-title">Bằng Phương Tiện Cá Nhân</h5>
+                            <p class="card-text">
+                                Nếu bạn thích trải nghiệm cung đường, có thể di chuyển bằng phương tiện cá nhân:
+                                <ul>
+                                   <p>- Từ Đà Nẵng đi theo tuyến Quốc lộ 1A hoặc đường ven biển</p>
+                                   <p>- Từ Hà Nội theo Quốc lộ 1A hoặc đường Hồ Chí Minh</p>
+                                   <p>- Từ TP.HCM theo Quốc lộ 1A</p>
+                                   <p>-  Đường cao tốc Đà Nẵng - Quảng Ngãi giúp rút ngắn thời gian di chuyển đáng kể.</p>
+                                </ul>
+                               
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--nội tỉnh -->
+        <div class="content-container">
+            <h2 class="text-center">Di Chuyển Trong Quảng Nam</h2>
+            
+            <div class="accordion" id="transportAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            Xe Buýt Công Cộng
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#transportAccordion">
+                        <div class="accordion-body">
+                            <p>Quảng Nam có hệ thống xe buýt công cộng kết nối các địa điểm chính trong tỉnh:</p>
+                            <table class="transport-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tuyến</th>
+                                        <th>Lộ Trình</th>
+                                        <th>Thời gian hoạt động</th>
+                                        <th>Giá vé</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Tuyến 01</td>
+                                        <td>Đà Nẵng - Hội An</td>
+                                        <td>5:30 - 19:00</td>
+                                        <td>20.000 - 30.000 VNĐ</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tuyến 02</td>
+                                        <td>Tam Kỳ - Hội An</td>
+                                        <td>6:00 - 17:00</td>
+                                        <td>40.000 - 60.000 VNĐ</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tuyến 03</td>
+                                        <td>Tam Kỳ - Khu công nghiệp Bắc</td>
+                                        <td>5:30 - 18:00</td>
+                                        <td>15.000 - 20.000 VNĐ</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tuyến 04</td>
+                                        <td>Tam Kỳ - Nam Giang</td>
+                                        <td>6:00 - 16:30</td>
+                                        <td>50.000 - 90.000 VNĐ</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Taxi & Dịch Vụ Gọi Xe
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#transportAccordion">
+                        <div class="accordion-body">
+                            <p>Có nhiều hãng taxi và dịch vụ gọi xe tại Quảng Nam:</p>
+                            <ul>
+                                <li><strong>Taxi Mai Linh</strong>: 0235 3929 292</li>
+                                <li><strong>Taxi Tiên Sa</strong>: 0235 3868 868</li>
+                                <li><strong>Taxi Hội An</strong>: 0235 3919 919</li>
+                                <li><strong>Grab</strong>: Có tại Hội An và một số khu vực du lịch</li>
+                                <li><strong>Be</strong>: Hoạt động tại các khu vực đô thị</li>
+                            </ul>
+                            <p>Giá tham khảo:</p>
+                            <ul>
+                                <li>Giá mở cửa: 10.000 - 15.000 VNĐ</li>
+                                <li>Giá theo km: 12.000 - 15.000 VNĐ/km</li>
+                                <li>Chuyến Đà Nẵng - Hội An: 300.000 - 400.000 VNĐ</li>
+                                <li>Trong thành phố Hội An: 50.000 - 100.000 VNĐ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            Thuê Xe Máy & Xe Đạp
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#transportAccordion">
+                        <div class="accordion-body">
+                            <p>Thuê xe máy hoặc xe đạp là phương tiện phổ biến và thuận tiện cho du khách, đặc biệt tại Hội An:</p>
+                            
+                            <h5>Thuê xe máy:</h5>
+                            <ul>
+                                <li>Giá thuê: 100.000 - 150.000 VNĐ/ngày</li>
+                                <li>Yêu cầu: Passport hoặc CMND/CCCD, đặt cọc 1-2 triệu VNĐ</li>
+                                <li>Các điểm thuê: Khách sạn, homestay, cửa hàng dịch vụ thuê xe</li>
+                            </ul>
+                            
+                            <h5>Thuê xe đạp:</h5>
+                            <ul>
+                                <li>Giá thuê: 30.000 - 50.000 VNĐ/ngày</li>
+                                <li>Là phương tiện lý tưởng để khám phá phố cổ Hội An</li>
+                                <li>Nhiều khách sạn cung cấp dịch vụ thuê xe đạp miễn phí</li>
+                            </ul>
+                            
+                            <div class="tips-box">
+                                <h4>Lưu ý khi thuê xe:</h4>
+                                <ul>
+                                    <li>Kiểm tra kỹ tình trạng xe trước khi nhận</li>
+                                    <li>Chụp ảnh xe nếu có vết xước hoặc hư hỏng</li>
+                                    <li>Mang theo bằng lái xe quốc tế khi thuê xe máy</li>
+                                    <li>Đội mũ bảo hiểm và tuân thủ luật giao thông địa phương</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                            Xích Lô & Thuyền Du Lịch
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#transportAccordion">
+                        <div class="accordion-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Xích Lô:</h5>
+                                    <p>Phương tiện truyền thống, thích hợp để khám phá phố cổ Hội An:</p>
+                                    <ul>
+                                        <li>Giá: 100.000 - 150.000 VNĐ/giờ</li>
+                                        <li>Tour phố cổ Hội An: 200.000 - 300.000 VNĐ (thời gian khoảng 2 giờ)</li>
+                                        <li>Nên thỏa thuận giá trước khi sử dụng dịch vụ</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Thuyền Du Lịch:</h5>
+                                    <p>Trải nghiệm sông Thu Bồn và khám phá làng nghề truyền thống:</p>
+                                    <ul>
+                                        <li>Tour thuyền sông Thu Bồn: 100.000 - 150.000 VNĐ/người (30-45 phút)</li>
+                                        <li>Thuyền đi Cù Lao Chàm: 250.000 - 400.000 VNĐ/người (khứ hồi)</li>
+                                        <li>Thuyền kayak (chèo thuyền): 100.000 - 150.000 VNĐ/giờ</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFive">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                            Thuê Xe Ô Tô & Xe Có Tài Xế
+                        </button>
+                    </h2>
+                    <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#transportAccordion">
+                        <div class="accordion-body">
+                            <p>Lựa chọn lý tưởng để khám phá nhiều điểm đến trong Quảng Nam:</p>
+                            
+                            <h5>Xe 4 chỗ:</h5>
+                            <ul>
+                                <li>Giá thuê tự lái: 700.000 - 1.000.000 VNĐ/ngày</li>
+                                <li>Thuê kèm tài xế: 1.200.000 - 1.500.000 VNĐ/ngày</li>
+                            </ul>
+                            
+                            <h5>Xe 7 chỗ:</h5>
+                            <ul>
+                                <li>Giá thuê tự lái: 900.000 - 1.200.000 VNĐ/ngày</li>
+                                <li>Thuê kèm tài xế: 1.500.000 - 2.000.000 VNĐ/ngày</li>
+                            </ul>
+                            
+                            <h5>Xe 16 chỗ:</h5>
+                            <ul>
+                                <li>Thuê kèm tài xế: 2.000.000 - 2.500.000 VNĐ/ngày</li>
+                            </ul>
+                            
+                            <div class="tips-box">
+                                <h4>Địa chỉ thuê xe uy tín:</h4>
+                                <ul>
+                                    <li><strong>Dịch vụ thuê xe Hội An</strong>: 0905 123 456</li>
+                                    <li><strong>Quảng Nam Car Rental</strong>: 0236 789 012</li>
+                                    <li><strong>Mai Linh Car Rental</strong>: 0235 3929 292</li>
+                                    <li>Hoặc liên hệ với khách sạn/resort để được hỗ trợ đặt xe</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lời khuyên cho du khách -->
+        <div class="content-container">
+            <h2 class="text-center">Lời Khuyên Cho Du Khách</h2>
+            
+            <div class="tips-box">
+                <h4>Thời điểm tốt nhất để di chuyển:</h4>
+                <ul>
+                    <li>Tránh giờ cao điểm (7h-9h sáng và 16h30-18h30 chiều)</li>
+                    <li>Nên đi sớm khi di chuyển đến các điểm du lịch xa</li>
+                    <li>Mùa mưa (tháng 9-12): cẩn trọng khi di chuyển, đặc biệt ở vùng núi</li>
+                </ul>
+            </div>
+            
+            <div class="tips-box">
+                <h4>An toàn giao thông:</h4>
+                <ul>
+                    <li>Luôn đội mũ bảo hiểm khi đi xe máy</li>
+                    <li>Tuân thủ luật giao thông Việt Nam</li>
+                    <li>Cẩn trọng khi di chuyển vào ban đêm, đặc biệt trên đường miền núi</li>
+                    <li>Mang theo bản đồ hoặc sử dụng ứng dụng bản đồ trên điện thoại</li>
+                </ul>
+            </div>
+            
+            <div class="tips-box">
+                <h4>Lời khuyên tiết kiệm:</h4>
+                <ul>
+                    <li>Sử dụng xe buýt công cộng để tiết kiệm chi phí </li>
+                    <li>Sử dụng xe buýt công cộng để tiết kiệm chi phí di chuyển</li>
+                    <li>Thương lượng giá trước khi sử dụng dịch vụ xích lô, xe ôm</li>
+                    <li>Nhiều khách sạn cung cấp dịch vụ đưa đón miễn phí, nên kiểm tra trước</li>
+                    <li>Đi nhóm và chia sẻ chi phí thuê xe để tiết kiệm</li>
+                </ul>
+            </div>
+            
+            <div class="tips-box">
+                <h4>Địa điểm cung cấp thông tin:</h4>
+                <ul>
+                    <li><strong>Trung tâm thông tin du lịch Hội An:</strong> 33 Nguyễn Huệ, TP. Hội An</li>
+                    <li><strong>Trung tâm xúc tiến du lịch Quảng Nam:</strong> 62 Hùng Vương, TP. Tam Kỳ</li>
+                    <li><strong>Sở Du lịch Quảng Nam:</strong> 47 Nguyễn Chí Thanh, TP. Tam Kỳ</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bản đồ giao thông -->
+        <h2>Bản đồ giao thông  Tỉnh Quảng Nam</h2>
+
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d984206.6230426739!2d107.31530090976433!3d15.508236501239562!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31420dd4e1353a7b%3A0xe49cabb166747679!2zUXXhuqNuZyBOYW0sIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1744254821959!5m2!1svi!2s" 
+            width="100%" 
+            height="450" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        
+        <!-- Dịch vụ vận chuyển đặc biệt -->
+        <div class="content-container">
+            <h2 class="text-center">Dịch Vụ Vận Chuyển Đặc Biệt</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <img src="/api/placeholder/400/250" class="card-img-top" alt="Tour tham quan">
+                        <div class="card-body">
+                            <h5 class="card-title">Tour Tham Quan Trọn Gói</h5>
+                            <p class="card-text">
+                                Nhiều công ty du lịch tại Quảng Nam cung cấp các tour trọn gói bao gồm phương tiện di chuyển:
+                                <ul>
+                                   <p>- Tour city Hội An - Đà Nẵng - Bà Nà Hills</p>
+                                   <p>- Tour Cù Lao Chàm - Thánh địa Mỹ Sơn</p>
+                                   <p>- Tour làng nghề truyền thống</p>
+                                   <p>- Tour tham quan miền Tây Quảng Nam</p>
+                                   <p>-   Giá: từ 300.000 VNĐ đến 1.500.000 VNĐ/người tùy tour</p>
+                                </ul>
+                             
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <img src="/api/placeholder/400/250" class="card-img-top" alt="Dịch vụ đặc biệt">
+                        <div class="card-body">
+                            <h5 class="card-title">Dịch Vụ Vận Chuyển Cho Người Khuyết Tật</h5>
+                            <p class="card-text">
+                                Một số dịch vụ đặc biệt dành cho người có nhu cầu đi lại đặc biệt:
+                                <ul>
+                                    <p>Xe lăn tại các điểm du lịch chính (Hội An, Mỹ Sơn)</p>
+                                    <p>Dịch vụ xe có thiết bị hỗ trợ người khuyết tật</p>
+                                   <p>Dịch vụ xe có thiết bị hỗ trợ người khuyết tật</p>
+                                   <p> Liên hệ Trung tâm thông tin du lịch Hội An: 0235 3861 327 để biết thêm chi tiết.</p>
+                                </ul>
+                               
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: huynn.24ns@vku.udn.vn</p>
+                    <p>Điện thoại: 0812051245</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. Bản Sắc Văn Hóa Hội Tụ .</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

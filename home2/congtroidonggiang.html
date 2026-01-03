@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+     <link rel="shortcut icon" href="/images/logo.jpg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go QuangNam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700;
+        }
+        
+        .content-container {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px auto;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #343a40;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #495057;
+            line-height: 1.6;
+            text-align: justify;
+        }
+    
+        
+       
+        .cong-troi-dong-giang-gallery {
+            margin: 50px 0;
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .cong-troi-dong-giang-gallery::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(145deg, rgba(255,215,0,0.1) 0%, rgba(255,140,0,0.05) 100%);
+            z-index: -1;
+            border-radius: 15px;
+        }
+        
+        .cong-troi-dong-giang-gallery h2 {
+            margin-bottom: 35px;
+            color: #e65c00;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            padding-bottom: 15px;
+        }
+        
+        .cong-troi-dong-giang-gallery h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #e65c00, transparent);
+        }
+        
+        .gallery-row {
+            margin-bottom: 30px;
+        }
+        
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            height: 100%;
+            transition: all 0.4s ease-in-out;
+            position: relative;
+            background-color: #fff;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(230, 92, 0, 0.2);
+        }
+        
+        .gallery-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.08);
+        }
+        
+        .gallery-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 50%);
+            opacity: 0.7;
+            transition: opacity 0.4s;
+        }
+        
+        .gallery-item:hover .gallery-image-overlay {
+            opacity: 0.5;
+        }
+        
+        .gallery-content {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .gallery-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #e65c00;
+            transition: color 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-title {
+            color: #ff8c00;
+        }
+        
+        .gallery-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #ff8c00;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(255, 140, 0, 0.3);
+        }
+        
+        .gallery-desc {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .gallery-details {
+            background-color: rgba(255, 245, 235, 0.7);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #e65c00;
+            margin-top: 10px;
+        }
+        
+        .gallery-details p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .gallery-details strong {
+            color: #e65c00;
+            font-weight: 600;
+        }
+        
+    
+        .gallery-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .feature-icon {
+            width: 28px;
+            height: 28px;
+            background-color: rgba(230, 92, 0, 0.1);
+            color: #e65c00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 10px;
+                border-radius: 5px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-row > div {
+                margin-bottom: 30px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Go QuangNam</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="../home/index.html">Trang Chủ</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/about.html">Giới Thiệu</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/destinations.html">Điểm Đến</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/festivals.html">Lễ Hội & Sự Kiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/food.html">Ẩm Thực</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/news.html">Tin Tức</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/weather.html">Thời Tiết</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/transport.html">Phương Tiện</a></li>
+<li class="nav-item"><a class="nav-link" href="../home/contact.html">Liên Hệ</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content-container">
+            <h2 id="about">Giới Thiệu</h2>
+            <p> Cổng Trời Đông Giang thuộc khu du lịch sinh thái Cổng Trời Đông Giang, là một trong những địa điểm tham quan nổi bật của tỉnh Quảng Nam. Với vẻ đẹp hùng vĩ của núi rừng kết hợp cùng cảnh sắc thiên nhiên hoang sơ, nơi đây đã nhanh chóng trở thành điểm đến thu hút khách du lịch trong và ngoài nước.</p>
+        </div>
+    
+        <div class=" cua-dai-gallery">
+            <h2> Cổng Trời Đông Giang - Kiệt Tác Giữa Đại Ngàn Quảng Nam </h2>
+            <div class="row gallery-row">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/congtroidonggiang1.jpg" alt=" Cổng Trời Đông Giang " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Cổng Trời Đông Giang </span>
+                            <h3 class="gallery-title"> Giới Thiệu Về Cổng Trời Đông Giang </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                 
+                                </div>
+                                <span> Giới Thiệu  </span>
+                            </div>
+                            <p class="gallery-desc">Khu du lịch sinh thái Cổng Trời Đông Giang không chỉ sở hữu Cổng Trời mà còn là nơi bảo tồn văn hóa truyền thống của dân tộc Cơ Tu. Đây là một trong những địa điểm mới nổi của du lịch Quảng Nam, được xây dựng và phát triển nhằm mang lại cho khách du lịch những trải nghiệm độc đáo về thiên nhiên và văn hóa vùng cao.</p>
+
+                          </p>
+                            <div class="gallery-details">
+                                <p><strong> Vị Trí : </strong> Một khu du lịch sinh thái nổi tiếng tọa lạc tại xã Mà Cooih, huyện Đông Giang, tỉnh Quảng Nam. Nằm cách trung tâm thành phố Đà Nẵng khoảng 100 km về phía Tây, nơi đây được bao bọc bởi núi rừng hùng vĩ và khí hậu trong lành quanh năm. Với vị trí nằm dọc theo tuyến đường Hồ Chí Minh huyền thoại, Cổng Trời Đông Giang không chỉ thuận tiện di chuyển mà còn là điểm đến lý tưởng cho những ai yêu thích du lịch sinh thái, khám phá thiên nhiên và tìm hiểu văn hóa bản địa Cơ Tu độc đáo.</p>
+                                <p><strong> Đặc Điểm :</strong> Khu du lịch sinh thái Cổng Trời Đông Giang chính thức đi vào hoạt động từ ngày 29 tháng 4 năm 2022, sau hơn 4 năm thi công và hoàn thiện. Dự án này có quy mô hơn 120 ha, tọa lạc giữa núi rừng xanh mát hùng vĩ có sức chứa lên tới hàng chục nghìn người. Cổng Trời Đông Giang không chỉ là điểm đến hấp dẫn với cảnh quan thiên nhiên hùng vĩ mà còn là nơi bảo tồn và phát huy bản sắc văn hóa của đồng bào Cơ Tu, góp phần thúc đẩy phát triển du lịch sinh thái bền vững tại khu vực miền núi phía Tây Quảng Nam. </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/congtroidonggiang2.jpg" alt=" Vẻ Đẹp Và Những Điều Thú Vị Tại Cổng Trời Đông Giang " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Trải Nghiệm  </span>
+                            <h3 class="gallery-title">Vẻ Đẹp Và Những Điều Thú Vị Tại Cổng Trời Đông Giang </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                 
+                                </div>
+                                <span> Hoạt Động</span>
+                            </div>
+                            <p class="gallery-desc"> Khu du lịch sinh thái Cổng Trời Đông Giang gây ấn tượng mạnh với du khách nhờ cảnh quan thiên nhiên hùng vĩ và hoang sơ. Nằm giữa những dãy núi cao vút, Cổng Trời Đông Giang hiện lên như một bức tranh phong cảnh tuyệt mỹ với rừng cây xanh thẳm, những con suối róc rách chảy quanh và không gian yên bình đến lạ kỳ.</p>
+                            <div class="gallery-details">
+                                <p><strong>Cảnh Quan Tuyệt Đẹp :</strong>Điểm đặc biệt nhất của Cổng Trời Đông Giang chính là hai khối đá khổng lồ đứng song song nhau, tạo nên hình dáng một cánh cổng khổng lồ. Từ vị trí này, bạn có thể ngắm nhìn toàn cảnh không gian bao la, cảm nhận sự kết nối giữa trời và đất. Ngoài Cổng Trời, khu du lịch còn sở hữu nhiều những dòng suối mát lạnh và thác nước hùng vĩ, mang lại cho du khách những trải nghiệm gần gũi với thiên nhiên.</p>
+                                <li>Đặc biệt, bạn cũng không thể bỏ qua cơ hội khám phá quần thể các hang động tự nhiên huyền bí như: hang Cổng Trời, động Tiên Cung, hang Ngọc Đế. Trong đó nổi bật nhất phải kể đến động Tiên Cung được ví như “mê cung dưới lòng đất” với 9 phòng lớn nhỏ, bên trong chứa những dòng nước chảy hàng trăm năm, tạo thành các cột thạch nhũ đa dạng, rực rỡ.</li>
+                     <p><strong> Khám Phá Văn Hóa </strong>Đến khu du lịch sinh thái Cổng Trời Đông Giang, bạn còn có cơ hội tìm hiểu văn hóa độc đáo của người Cơ Tu thông qua các hoạt động văn hóa, nghệ thuật truyền thống. Người Cơ Tu sống chủ yếu ở vùng núi Quảng Nam, họ có lối sống gắn bó chặt chẽ với thiên nhiên và sở hữu nhiều phong tục tập quán thú vị. Bạn có thể tham gia vào các hoạt động như xem múa cồng chiêng, thưởng thức những món ăn đặc sản của đồng bào Cơ Tu và trải nghiệm cuộc sống thường ngày của họ.</p>
+                     <p><strong> Nghĩ Dưỡng Tại Cổng Trời Đông Giang : </strong>Ngoài dịch vụ tham quan, vui chơi, khu du lịch Cổng Trời Đông Giang còn thiết kế khu vực khách sạn 4 sao để đáp ứng nhu cầu lưu trú, nghỉ dưỡng của khách du lịch. Phòng ốc tại đây có chất lượng tốt, đầy đủ tiện nghi, thiết kế sang trọng, chắc chắn sẽ mang đến cho bạn trải nghiệm hài lòng.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <div class="gallery-image-container">
+                            <img src="/images/congtroidonggiang3.jpg" alt=" Ẩm Thực Đông Giang " class="gallery-image">
+                            <div class="gallery-image-overlay"></div>
+                        </div>
+                        <div class="gallery-content">
+                            <span class="gallery-badge"> Ẩm Thực </span>
+                            <h3 class="gallery-title">  Đặc Sản Đông Giang Và Nét Độc Đáo Trong Ẩm T    hực </h3>
+                            <div class="gallery-feature">
+                                <div class="feature-icon">
+                                  
+                                </div>
+                                <span> Ẩm Thực </span>
+                            </div>
+                            <p class="gallery-desc">Các món ngon Đông Giang không chỉ ngon miệng mà còn chứa đựng nét văn hóa của địa phương nơi đây. Điều đó đã mang lại một trải nghiệm ẩm thực thơm ngon và khó quên cho từng du khách.</p>
+                            <div class="gallery-details">
+                               <p><strong> Đặc Trưng : </strong> </p>
+                            <li> Văn hóa đặc trưng tạo nên nét riêng cho ẩm thực Đông Giang</li>
+                            <li> Các đặc sản Đông Giang Quảng Nam phần lớn là từ “của nhà trồng được” </li>
+                        <p><strong> Đặc Sản : </strong> <li>Cơm lam gà nướng</li>
+                        <li> Xôi lúa nếp than</li>
+                        <li>Cá niên nướng </li>
+                        <li> Heo rừng nướng mọi</li>
+                        <li>Bê non nướng chao</li>
+                        <li> Rượu tà vạc</li>
+                        <p><strong> Các Nhà Hàng, Quán Ăn Nổi Tiếng Ở Đông Giang:</strong> <li>Quán Hùng Bliu</li>
+                          <li>Quán Ăn Cô Liễu </li>
+                          <li>Bảo Chiêu Quán</li> 
+                          <li>Quán Huyền Anh</li></p>
+                        </p>
+                
+                       
+                       </p>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        
+    <footer class="text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liên Hệ</h5>
+                    <p>Email: info@goquangnam.vn</p>
+                    <p>Điện thoại: 0123 456 789</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo Dõi</h5>
+                    <p>Facebook | Instagram | YouTube</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Đối Tác</h5>
+                    <p>Sở Du Lịch Quảng Nam</p>
+                    <p>Hiệp Hội Du Lịch Quảng Nam</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <p>&copy; 2025 Go QuangNam. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
